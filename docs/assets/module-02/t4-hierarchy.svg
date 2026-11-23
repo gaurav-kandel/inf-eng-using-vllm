@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+  <title id="title">NVIDIA T4 hardware hierarchy</title>
+  <desc id="desc">A conceptual hierarchy from the full GPU to streaming multiprocessors and execution resources.</desc>
+  <rect width="1000" height="330" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="42" font-size="24" font-weight="700">T4: from the whole GPU to execution resources</text>
+    <rect x="42" y="86" width="220" height="166" rx="12" fill="#8a769b" stroke="#d7b879" stroke-width="2"/>
+    <text x="152" y="126" text-anchor="middle" font-size="22" font-weight="700">GPU</text>
+    <text x="152" y="160" text-anchor="middle" font-size="16">40 SMs</text>
+    <text x="152" y="190" text-anchor="middle" font-size="15" fill="#17212b">2,560 CUDA cores</text>
+    <text x="152" y="218" text-anchor="middle" font-size="15" fill="#17212b">320 Tensor Cores</text>
+    <path d="M280 169 H340" stroke="#7fb5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="360" y="86" width="250" height="166" rx="12" fill="#2d4650" stroke="#7fb5ad" stroke-width="2"/>
+    <text x="485" y="126" text-anchor="middle" font-size="22" font-weight="700">One SM</text>
+    <text x="485" y="160" text-anchor="middle" font-size="15" fill="#b9c5cb">warp schedulers</text>
+    <text x="485" y="188" text-anchor="middle" font-size="15" fill="#b9c5cb">registers + shared memory</text>
+    <text x="485" y="216" text-anchor="middle" font-size="15" fill="#d7b879">64 FP32 + 8 Tensor Cores</text>
+    <path d="M628 169 H688" stroke="#7fb5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="708" y="86" width="250" height="166" rx="12" fill="#30404c" stroke="#7fb5ad" stroke-width="2"/>
+    <text x="833" y="126" text-anchor="middle" font-size="22" font-weight="700">Resources</text>
+    <text x="833" y="160" text-anchor="middle" font-size="15" fill="#b9c5cb">CUDA cores</text>
+    <text x="833" y="188" text-anchor="middle" font-size="15" fill="#b9c5cb">Tensor Cores</text>
+    <text x="833" y="216" text-anchor="middle" font-size="15" fill="#b9c5cb">memory pathways</text>
+    <text x="42" y="294" font-size="14" fill="#b9c5cb">Conceptual hierarchy: scheduling and data placement determine which resources are active.</text>
+  </g>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7fb5ad"/></marker></defs>
+</svg>

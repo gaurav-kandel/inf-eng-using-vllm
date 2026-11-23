@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+  <title id="title">Warp divergence</title>
+  <desc id="desc">A 32-thread warp splits into two active lane groups for different branches.</desc>
+  <rect width="1000" height="360" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="44" font-size="24" font-weight="700">Warp divergence: different paths, fewer active lanes</text>
+    <text x="40" y="74" font-size="15" fill="#b9c5cb">When a warp's threads disagree, each branch runs with only part of the warp active.</text>
+    <text x="42" y="118" font-size="17" fill="#d7b879">One 32-thread warp</text>
+    <g stroke="#7fb5ad" stroke-width="1.5">
+      <rect x="42" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="106" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="170" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="234" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="298" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="362" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="426" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="490" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="554" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="618" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="682" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="746" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="810" y="140" width="56" height="42" rx="5" fill="#2d4650"/><rect x="874" y="140" width="56" height="42" rx="5" fill="#2d4650"/>
+    </g>
+    <g font-size="12" text-anchor="middle"><text x="70" y="166">T0–3</text><text x="134" y="166">T4–7</text><text x="198" y="166">T8–11</text><text x="262" y="166">T12–15</text><text x="326" y="166">T16–19</text><text x="390" y="166">T20–23</text><text x="454" y="166">T24–27</text><text x="518" y="166">T28–31</text><text x="582" y="166">…</text><text x="646" y="166">…</text><text x="710" y="166">…</text><text x="774" y="166">…</text><text x="838" y="166">…</text><text x="902" y="166">…</text></g>
+    <path d="M250 198 V236 M250 236 H165 M250 236 H650" stroke="#7fb5ad" stroke-width="3"/>
+    <rect x="60" y="252" width="270" height="50" rx="8" fill="#8a769b"/><rect x="520" y="252" width="270" height="50" rx="8" fill="#d7b879"/>
+    <text x="195" y="283" text-anchor="middle" font-size="16" fill="#17212b">active lanes: value &gt; 0</text>
+    <text x="655" y="283" text-anchor="middle" font-size="16" fill="#17212b">active lanes: value ≤ 0</text>
+    <text x="40" y="334" font-size="14" fill="#b9c5cb">The exact scheduling behavior is richer, but divergent paths can leave execution capacity unused.</text>
+  </g>
+</svg>

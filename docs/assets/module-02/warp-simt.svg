@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+  <title id="title">SIMT warp execution</title>
+  <desc id="desc">Thirty-two logical threads in a warp apply one instruction to different input elements.</desc>
+  <rect width="1000" height="360" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="44" font-size="24" font-weight="700">One warp: one instruction, many data elements</text>
+    <text x="40" y="74" font-size="15" fill="#b9c5cb">SIMT groups 32 logical threads into a scheduling unit.</text>
+    <text x="42" y="122" font-size="17" fill="#d7b879">Logical lanes</text>
+    <g fill="#2d4650" stroke="#7fb5ad" stroke-width="1.5">
+      <rect x="42" y="142" width="108" height="50" rx="7"/><rect x="162" y="142" width="108" height="50" rx="7"/><rect x="282" y="142" width="108" height="50" rx="7"/><rect x="402" y="142" width="108" height="50" rx="7"/><rect x="522" y="142" width="108" height="50" rx="7"/><rect x="642" y="142" width="108" height="50" rx="7"/><rect x="762" y="142" width="108" height="50" rx="7"/><rect x="882" y="142" width="76" height="50" rx="7"/>
+    </g>
+    <g font-size="16" text-anchor="middle"><text x="96" y="173">T0</text><text x="216" y="173">T1</text><text x="336" y="173">T2</text><text x="456" y="173">T3</text><text x="576" y="173">T4</text><text x="696" y="173">T5</text><text x="816" y="173">T6</text><text x="920" y="173">… T31</text></g>
+    <path d="M500 205 V245" stroke="#7fb5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="210" y="258" width="580" height="52" rx="8" fill="#8a769b"/>
+    <text x="500" y="291" text-anchor="middle" font-size="18" fill="#17212b">output[i] = input[i] × 2</text>
+  </g>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7fb5ad"/></marker></defs>
+</svg>

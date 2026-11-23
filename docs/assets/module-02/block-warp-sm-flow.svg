@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+  <title id="title">Thread blocks scheduled onto SMs</title>
+  <desc id="desc">A grid contains blocks, blocks contain warps, and blocks are assigned to available streaming multiprocessors.</desc>
+  <rect width="1000" height="330" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="42" font-size="24" font-weight="700">Kernel launch: grid → blocks → warps → SMs</text>
+    <text x="40" y="78" font-size="15" fill="#b9c5cb">A block is scheduled onto an SM, where its warps share execution resources.</text>
+    <rect x="40" y="112" width="210" height="150" rx="12" fill="#8a769b" stroke="#d7b879" stroke-width="2"/>
+    <text x="145" y="145" text-anchor="middle" font-size="20" font-weight="700">Grid</text>
+    <rect x="65" y="166" width="70" height="48" rx="6" fill="#30404c"/><rect x="145" y="166" width="70" height="48" rx="6" fill="#30404c"/>
+    <text x="100" y="196" text-anchor="middle" font-size="14">Block 0</text><text x="180" y="196" text-anchor="middle" font-size="14">Block 1</text>
+    <path d="M270 187 H330" stroke="#7fb5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="350" y="112" width="240" height="150" rx="12" fill="#2d4650" stroke="#7fb5ad" stroke-width="2"/>
+    <text x="470" y="145" text-anchor="middle" font-size="20" font-weight="700">One block</text>
+    <rect x="380" y="166" width="75" height="48" rx="6" fill="#30404c"/><rect x="465" y="166" width="75" height="48" rx="6" fill="#30404c"/>
+    <text x="417" y="196" text-anchor="middle" font-size="14">Warp 0</text><text x="502" y="196" text-anchor="middle" font-size="14">Warp 1</text>
+    <path d="M610 187 H670" stroke="#7fb5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <rect x="690" y="112" width="270" height="150" rx="12" fill="#30404c" stroke="#7fb5ad" stroke-width="2"/>
+    <text x="825" y="145" text-anchor="middle" font-size="20" font-weight="700">SM scheduler</text>
+    <text x="825" y="180" text-anchor="middle" font-size="15" fill="#d7b879">assigns resident blocks</text>
+    <text x="825" y="208" text-anchor="middle" font-size="15" fill="#b9c5cb">to CUDA / Tensor resources</text>
+  </g>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7fb5ad"/></marker></defs>
+</svg>
