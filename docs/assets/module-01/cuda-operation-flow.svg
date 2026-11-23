@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-labelledby="title desc">
+  <title id="title">CUDA matrix multiplication execution flow</title>
+  <desc id="desc">Python and PyTorch on the host dispatch a kernel to the GPU, where several streaming multiprocessors compute tiles and leave the result in device memory.</desc>
+  <rect width="1000" height="300" fill="#17212b" rx="18"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="38" y="42" font-size="23" font-weight="700">From Python expression to device result</text>
+    <g stroke="#7fb5ad" stroke-width="2">
+      <rect x="38" y="92" width="180" height="110" rx="10" fill="#2d4650"/>
+      <rect x="290" y="92" width="180" height="110" rx="10" fill="#2d4650"/>
+      <rect x="542" y="72" width="220" height="150" rx="10" fill="#30404c"/>
+      <rect x="834" y="92" width="125" height="110" rx="10" fill="#8a769b"/>
+    </g>
+    <g font-size="17" text-anchor="middle">
+      <text x="128" y="125">Python / PyTorch</text><text x="128" y="156" fill="#b9c5cb">A @ B</text><text x="128" y="181" fill="#b9c5cb">request</text>
+      <text x="380" y="125">CPU host</text><text x="380" y="156" fill="#b9c5cb">dispatch</text><text x="380" y="181" fill="#b9c5cb">kernel launch</text>
+      <text x="652" y="104">GPU device</text><text x="600" y="145" fill="#d7b879">SM 1</text><text x="652" y="145" fill="#d7b879">SM 2</text><text x="704" y="145" fill="#d7b879">SM 3</text><text x="652" y="180" fill="#b9c5cb">parallel tiles</text>
+      <text x="896" y="125">VRAM</text><text x="896" y="156" fill="#17212b">C</text><text x="896" y="181" fill="#17212b">CUDA tensor</text>
+    </g>
+    <path d="M225 147 H280 M477 147 H532 M769 147 H824" marker-end="url(#arrow)"/>
+    <text x="38" y="260" font-size="14" fill="#b9c5cb">The CPU can continue after enqueueing work; synchronize before timing or reading a result that must be complete.</text>
+  </g>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7fb5ad"/></marker></defs>
+</svg>

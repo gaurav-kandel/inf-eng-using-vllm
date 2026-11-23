@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+  <title id="title">Embedding comparisons mapped to parallel lanes</title>
+  <desc id="desc">A query vector is compared with four product vectors in parallel, producing four similarity scores.</desc>
+  <rect width="1000" height="360" fill="#17212b" rx="18"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="42" y="48" font-size="24" font-weight="700">One query, many independent dot products</text>
+    <text x="42" y="78" font-size="15" fill="#b9c5cb">The same query values can be reused while gallery rows are processed concurrently.</text>
+    <text x="65" y="128" font-size="16" fill="#d7b879">query q</text>
+    <rect x="42" y="145" width="180" height="54" rx="8" fill="#8a769b"/>
+    <text x="65" y="179" font-size="18">[q₁ q₂ … q₅₁₂]</text>
+    <path d="M230 172 H310" stroke="#7fb5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <g font-size="16">
+      <rect x="330" y="105" width="300" height="42" rx="7" fill="#2d4650" stroke="#7fb5ad"/>
+      <rect x="330" y="157" width="300" height="42" rx="7" fill="#2d4650" stroke="#7fb5ad"/>
+      <rect x="330" y="209" width="300" height="42" rx="7" fill="#2d4650" stroke="#7fb5ad"/>
+      <rect x="330" y="261" width="300" height="42" rx="7" fill="#2d4650" stroke="#7fb5ad"/>
+      <text x="350" y="132">product p₁ · dot(q, p₁)</text>
+      <text x="350" y="184">product p₂ · dot(q, p₂)</text>
+      <text x="350" y="236">product p₃ · dot(q, p₃)</text>
+      <text x="350" y="288">product p₄ · dot(q, p₄)</text>
+    </g>
+    <path d="M640 126 H730" stroke="#7fb5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M640 178 H730" stroke="#7fb5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M640 230 H730" stroke="#7fb5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <path d="M640 282 H730" stroke="#7fb5ad" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="755" y="128" font-size="17" fill="#d7b879">s₁</text>
+    <text x="755" y="180" font-size="17" fill="#d7b879">s₂</text>
+    <text x="755" y="232" font-size="17" fill="#d7b879">s₃</text>
+    <text x="755" y="284" font-size="17" fill="#d7b879">s₄</text>
+    <text x="42" y="334" font-size="14" fill="#b9c5cb">Scale the rows from 4 to 10,000: the arithmetic is still regular, but overheads and memory traffic matter.</text>
+  </g>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7fb5ad"/></marker></defs>
+</svg>
