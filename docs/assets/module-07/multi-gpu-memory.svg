@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+  <title id="title">Distributed memory across three T4 GPUs</title>
+  <desc id="desc">Three T4 GPUs each own 16 GB of VRAM; communication connects separate memory spaces into 48 GB aggregate capacity.</desc>
+  <rect width="1000" height="330" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="42" font-size="24" font-weight="700">Three GPUs: 48 GB aggregate, not shared</text>
+    <text x="40" y="72" font-size="15" fill="#b9c5cb">Each device has its own memory address space and must communicate for split work.</text>
+    <rect x="55" y="120" width="220" height="130" rx="10" fill="#8a769b" stroke="#d7b879" stroke-width="2"/><rect x="390" y="120" width="220" height="130" rx="10" fill="#8a769b" stroke="#d7b879" stroke-width="2"/><rect x="725" y="120" width="220" height="130" rx="10" fill="#8a769b" stroke="#d7b879" stroke-width="2"/>
+    <g text-anchor="middle" fill="#17212b"><text x="165" y="158" font-size="22" font-weight="700">GPU 0</text><text x="165" y="198" font-size="18">16 GB VRAM</text><text x="500" y="158" font-size="22" font-weight="700">GPU 1</text><text x="500" y="198" font-size="18">16 GB VRAM</text><text x="835" y="158" font-size="22" font-weight="700">GPU 2</text><text x="835" y="198" font-size="18">16 GB VRAM</text></g>
+    <path d="M285 185 H380 M620 185 H715" stroke="#7fb5ad" stroke-width="3" marker-end="url(#arrow)"/><text x="500" y="292" text-anchor="middle" font-size="16" fill="#d7b879">48 GB aggregate capacity + communication overhead</text>
+  </g>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#7fb5ad"/></marker></defs>
+</svg>
