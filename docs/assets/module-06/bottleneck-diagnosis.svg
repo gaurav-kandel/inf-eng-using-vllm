@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+  <title id="title">GPU bottleneck categories</title>
+  <desc id="desc">A slow operation can be limited by data supply, arithmetic capacity, or launch and scheduling overhead.</desc>
+  <rect width="1000" height="330" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="42" font-size="24" font-weight="700">Three first hypotheses for a slow GPU operation</text>
+    <text x="40" y="72" font-size="15" fill="#b9c5cb">Measure before choosing the optimization.</text>
+    <rect x="45" y="112" width="275" height="145" rx="12" fill="#2d4650" stroke="#7fb5ad" stroke-width="2"/><rect x="362" y="112" width="275" height="145" rx="12" fill="#8a769b" stroke="#d7b879" stroke-width="2"/><rect x="679" y="112" width="275" height="145" rx="12" fill="#30404c" stroke="#7fb5ad" stroke-width="2"/>
+    <g text-anchor="middle"><text x="182" y="148" font-size="20" font-weight="700">Memory-bound</text><text x="182" y="184" font-size="15" fill="#b9c5cb">workers wait for data</text><text x="182" y="216" font-size="15" fill="#d7b879">reduce traffic / reuse</text><text x="499" y="148" font-size="20" font-weight="700" fill="#17212b">Compute-bound</text><text x="499" y="184" font-size="15" fill="#17212b">arithmetic is saturated</text><text x="499" y="216" font-size="15" fill="#17212b">optimize math / dtype</text><text x="816" y="148" font-size="20" font-weight="700">Overhead-bound</text><text x="816" y="184" font-size="15" fill="#b9c5cb">jobs are too small</text><text x="816" y="216" font-size="15" fill="#d7b879">fuse / reduce launches</text></g>
+    <text x="40" y="294" font-size="14" fill="#b9c5cb">Other limits include occupancy, synchronization, dependencies, communication, and host scheduling.</text>
+  </g>
+</svg>

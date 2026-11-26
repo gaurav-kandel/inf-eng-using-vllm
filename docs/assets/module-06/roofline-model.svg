@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 430" role="img" aria-labelledby="title desc">
+  <title id="title">Simplified NVIDIA T4 FP16 Roofline model</title>
+  <desc id="desc">A rising bandwidth ceiling meets a flat compute ceiling near 203 FLOPs per byte.</desc>
+  <rect width="1000" height="430" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="40" font-size="24" font-weight="700">Simplified T4 FP16 Roofline</text>
+    <text x="40" y="70" font-size="15" fill="#b9c5cb">Reference ceilings: 320 GB/s bandwidth and 65 TFLOP/s compute.</text>
+    <path d="M120 350 V105 M120 350 H900" stroke="#b9c5cb" stroke-width="2"/>
+    <path d="M145 330 L520 145 L820 145" fill="none" stroke="#7fb5ad" stroke-width="5"/>
+    <path d="M520 145 V350" stroke="#d7b879" stroke-width="2" stroke-dasharray="8 7"/>
+    <text x="535" y="135" font-size="16" fill="#d7b879">compute ceiling ≈65 TFLOP/s</text>
+    <text x="540" y="370" font-size="15" fill="#d7b879">ridge ≈203 FLOPs/byte</text>
+    <text x="245" y="255" font-size="15" fill="#7fb5ad" transform="rotate(-26 245 255)">bandwidth ceiling: I × 0.32</text>
+    <text x="60" y="120" font-size="14" fill="#b9c5cb" transform="rotate(-90 60 120)">attainable TFLOP/s</text>
+    <text x="505" y="405" font-size="14" fill="#b9c5cb">arithmetic intensity (FLOPs/byte)</text>
+    <text x="140" y="382" font-size="13" fill="#b9c5cb">low intensity</text><text x="760" y="382" font-size="13" fill="#b9c5cb">high intensity</text>
+    <text x="40" y="420" font-size="13" fill="#b9c5cb">Schematic log-log teaching diagram; actual ceilings vary with dtype, kernel, shape, and hardware counters.</text>
+  </g>
+</svg>
