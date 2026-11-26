@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+  <title id="title">Matrix product output cells</title>
+  <desc id="desc">Each output cell is formed from one row of matrix A and one column of matrix B.</desc>
+  <rect width="1000" height="360" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="44" font-size="24" font-weight="700">Every output cell is an independent dot product</text>
+    <text x="40" y="74" font-size="15" fill="#b9c5cb">For C₀₀, select row 0 of A and column 0 of B.</text>
+    <text x="150" y="122" text-anchor="middle" font-size="20" fill="#d7b879">A</text>
+    <text x="500" y="122" text-anchor="middle" font-size="20" fill="#d7b879">B</text>
+    <text x="850" y="122" text-anchor="middle" font-size="20" fill="#d7b879">C = A × B</text>
+    <g stroke="#7fb5ad" stroke-width="2">
+      <rect x="70" y="145" width="160" height="140" rx="8" fill="#2d4650"/>
+      <rect x="420" y="145" width="160" height="140" rx="8" fill="#2d4650"/>
+      <rect x="770" y="145" width="160" height="140" rx="8" fill="#8a769b"/>
+    </g>
+    <g stroke="#7fb5ad" stroke-width="1"><path d="M150 145 V285 M70 215 H230"/><path d="M500 145 V285 M420 215 H580"/><path d="M850 145 V285 M770 215 H930"/></g>
+    <g font-size="18" text-anchor="middle"><text x="110" y="190">1</text><text x="190" y="190">2</text><text x="110" y="260">3</text><text x="190" y="260">4</text><text x="460" y="190">5</text><text x="540" y="190">6</text><text x="460" y="260">7</text><text x="540" y="260">8</text><text x="810" y="190">19</text><text x="890" y="190">22</text><text x="810" y="260">43</text><text x="890" y="260">50</text></g>
+    <path d="M235 180 H405" stroke="#d7b879" stroke-width="3" marker-end="url(#arrow)"/><path d="M535 180 H755" stroke="#d7b879" stroke-width="3" marker-end="url(#arrow)"/>
+    <text x="500" y="326" text-anchor="middle" font-size="16" fill="#d7b879">C₀₀ = row₀(A) · column₀(B) = 1×5 + 2×7 = 19</text>
+  </g>
+  <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#d7b879"/></marker></defs>
+</svg>
