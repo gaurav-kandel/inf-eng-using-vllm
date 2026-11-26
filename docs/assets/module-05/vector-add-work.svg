@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 300" role="img" aria-labelledby="title desc">
+  <title id="title">Vector addition as independent thread work</title>
+  <desc id="desc">Eight independent additions are assigned to eight logical GPU threads.</desc>
+  <rect width="1000" height="300" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="42" font-size="24" font-weight="700">One element, one logical thread</text>
+    <text x="40" y="72" font-size="15" fill="#b9c5cb">Each output index can be calculated independently.</text>
+    <g fill="#2d4650" stroke="#7fb5ad" stroke-width="2">
+      <rect x="48" y="112" width="112" height="80" rx="8"/><rect x="180" y="112" width="112" height="80" rx="8"/><rect x="312" y="112" width="112" height="80" rx="8"/><rect x="444" y="112" width="112" height="80" rx="8"/><rect x="576" y="112" width="112" height="80" rx="8"/><rect x="708" y="112" width="112" height="80" rx="8"/><rect x="840" y="112" width="112" height="80" rx="8"/>
+    </g>
+    <g text-anchor="middle" font-size="15"><text x="104" y="140">Thread 0</text><text x="104" y="170" fill="#d7b879">1 + 10 = 11</text><text x="236" y="140">Thread 1</text><text x="236" y="170" fill="#d7b879">2 + 20 = 22</text><text x="368" y="140">Thread 2</text><text x="368" y="170" fill="#d7b879">3 + 30 = 33</text><text x="500" y="140">Thread 3</text><text x="500" y="170" fill="#d7b879">4 + 40 = 44</text><text x="632" y="140">Thread 4</text><text x="632" y="170" fill="#d7b879">5 + 50 = 55</text><text x="764" y="140">Thread 5</text><text x="764" y="170" fill="#d7b879">6 + 60 = 66</text><text x="896" y="140">…</text><text x="896" y="170" fill="#d7b879">independent</text></g>
+    <text x="40" y="245" font-size="14" fill="#b9c5cb">The kernel gives each thread a global index so it knows which A, B, and C elements to access.</text>
+  </g>
+</svg>
