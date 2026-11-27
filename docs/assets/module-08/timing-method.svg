@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 270" role="img" aria-labelledby="title desc">
+  <title id="title">CUDA event timing method</title>
+  <desc id="desc">Warmup, record start event, enqueue operation, record stop event, synchronize, and read elapsed device time.</desc>
+  <rect width="1000" height="270" fill="#18232d"/>
+  <text x="48" y="46" fill="#f3efe6" font-family="sans-serif" font-size="23" font-weight="700">Time completed GPU work</text>
+  <text x="48" y="74" fill="#b8c4c7" font-family="sans-serif" font-size="15">A CPU call can return before the device has finished.</text>
+  <line x1="78" y1="153" x2="930" y2="153" stroke="#82949a" stroke-width="3"/>
+  <g font-family="sans-serif" font-size="14">
+    <g transform="translate(75 108)"><rect width="130" height="55" rx="8" fill="#514b54"/><text x="18" y="34" fill="#f3efe6">warm up</text></g>
+    <g transform="translate(235 108)"><rect width="130" height="55" rx="8" fill="#2b3c48" stroke="#76a9a4"/><text x="18" y="34" fill="#f3efe6">start event</text></g>
+    <g transform="translate(395 108)"><rect width="150" height="55" rx="8" fill="#2b3c48" stroke="#76a9a4"/><text x="18" y="34" fill="#f3efe6">GPU operation</text></g>
+    <g transform="translate(575 108)"><rect width="130" height="55" rx="8" fill="#2b3c48" stroke="#76a9a4"/><text x="18" y="34" fill="#f3efe6">stop event</text></g>
+    <g transform="translate(735 108)"><rect width="160" height="55" rx="8" fill="#514b54" stroke="#d8b57a"/><text x="18" y="34" fill="#f3efe6">synchronize + read</text></g>
+  </g>
+  <path d="M205 135h30M365 135h30M545 135h30M705 135h30" stroke="#d8b57a" stroke-width="2"/>
+  <text x="235" y="205" fill="#9bb9b2" font-family="sans-serif" font-size="14">elapsed_time(start, stop) measures device execution between events</text>
+</svg>
