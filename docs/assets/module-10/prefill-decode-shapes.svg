@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 320" role="img" aria-labelledby="title desc">
+  <title id="title">Prefill and decode projection shapes</title>
+  <desc id="desc">The same 768 by 3072 weight matrix receives 256 rows during prefill and only 2 rows during a two-sequence decode step.</desc>
+  <rect width="1000" height="320" fill="#18232d"/>
+  <text x="45" y="43" fill="#f3efe6" font-family="sans-serif" font-size="23" font-weight="700">Same projection weights, different row count</text>
+  <g font-family="sans-serif">
+    <text x="62" y="91" fill="#d8b57a" font-size="17" font-weight="700">Prefill</text><text x="62" y="116" fill="#b8c4c7" font-size="14">B=2, T=128 → M=256</text>
+    <rect x="62" y="140" width="160" height="56" fill="#76a9a4"/><text x="108" y="174" fill="#18232d" font-size="14">[256, 768]</text><text x="241" y="177" fill="#d8b57a" font-size="24">×</text><rect x="275" y="130" width="160" height="76" fill="#514b54" stroke="#d8b57a"/><text x="305" y="166" fill="#f3efe6" font-size="14">[768, 3072]</text><text x="305" y="190" fill="#d8b57a" font-size="13">same W</text><text x="455" y="177" fill="#d8b57a" font-size="24">→</text><rect x="492" y="140" width="160" height="56" fill="#76a9a4"/><text x="538" y="174" fill="#18232d" font-size="14">[256, 3072]</text>
+    <text x="62" y="250" fill="#d8b57a" font-size="17" font-weight="700">Decode</text><text x="62" y="275" fill="#b8c4c7" font-size="14">B=2, T=1 → M=2</text><rect x="492" y="238" width="160" height="37" fill="#76a9a4"/><text x="538" y="262" fill="#18232d" font-size="14">[2, 3072]</text>
+    <text x="705" y="160" fill="#f3efe6" font-size="15">More rows can improve</text><text x="705" y="184" fill="#b8c4c7" font-size="14">parallelism and reuse.</text><text x="705" y="224" fill="#f3efe6" font-size="15">One or two rows expose</text><text x="705" y="248" fill="#b8c4c7" font-size="14">launch and bandwidth costs.</text>
+  </g>
+</svg>

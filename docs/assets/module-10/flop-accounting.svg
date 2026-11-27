@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+  <title id="title">Transformer block FLOP accounting</title>
+  <desc id="desc">A horizontal bar comparison shows MLP projections dominate the main matrix FLOPs, followed by QKV and output projections.</desc>
+  <rect width="1000" height="360" fill="#18232d"/>
+  <text x="48" y="43" fill="#f3efe6" font-family="sans-serif" font-size="23" font-weight="700">Main dense-matrix work at B=2, T=128</text>
+  <g font-family="sans-serif" font-size="14">
+    <text x="55" y="94" fill="#b8c4c7">QKV</text><rect x="170" y="75" width="151" height="28" fill="#76a9a4"/><text x="335" y="95" fill="#f3efe6">0.906B</text>
+    <text x="55" y="143" fill="#b8c4c7">QKᵀ + AV</text><rect x="170" y="124" width="17" height="28" fill="#d8b57a"/><text x="201" y="144" fill="#f3efe6">0.101B</text>
+    <text x="55" y="192" fill="#b8c4c7">Output</text><rect x="170" y="173" width="50" height="28" fill="#9bb9b2"/><text x="234" y="193" fill="#f3efe6">0.302B</text>
+    <text x="55" y="241" fill="#b8c4c7">MLP</text><rect x="170" y="222" width="403" height="28" fill="#514b54" stroke="#d8b57a"/><text x="587" y="242" fill="#f3efe6">2.416B</text>
+  </g>
+  <line x1="170" y1="278" x2="770" y2="278" stroke="#82949a"/><text x="170" y="304" fill="#9bb9b2" font-family="sans-serif" font-size="13">bar widths are proportional to approximate FLOPs</text><text x="700" y="304" fill="#d8b57a" font-family="sans-serif" font-size="13">total ≈ 3.724B</text>
+</svg>
