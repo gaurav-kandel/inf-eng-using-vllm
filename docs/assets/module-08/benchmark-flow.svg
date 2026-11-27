@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 310" role="img" aria-labelledby="title desc">
+  <title id="title">Module 08 benchmark flow</title>
+  <desc id="desc">Five benchmark experiments produce timing, bandwidth, throughput, batch, and Roofline evidence.</desc>
+  <rect width="1100" height="310" fill="#18232d"/>
+  <text x="52" y="48" fill="#f3efe6" font-family="sans-serif" font-size="24" font-weight="700">Measure the workload, then explain the result</text>
+  <text x="52" y="76" fill="#b8c4c7" font-family="sans-serif" font-size="15">Each experiment answers a different performance question.</text>
+  <g font-family="sans-serif" font-size="14">
+    <g transform="translate(52 112)"><rect width="178" height="108" rx="10" fill="#2b3c48" stroke="#76a9a4"/><text x="16" y="27" fill="#d8b57a" font-weight="700">01</text><text x="16" y="53" fill="#f3efe6">CPU vs GPU</text><text x="16" y="77" fill="#b8c4c7">execution time</text><text x="16" y="96" fill="#b8c4c7">crossover shape</text></g>
+    <g transform="translate(258 112)"><rect width="178" height="108" rx="10" fill="#2b3c48" stroke="#76a9a4"/><text x="16" y="27" fill="#d8b57a" font-weight="700">02</text><text x="16" y="53" fill="#f3efe6">Copy + vector add</text><text x="16" y="77" fill="#b8c4c7">effective GB/s</text><text x="16" y="96" fill="#b8c4c7">traffic estimate</text></g>
+    <g transform="translate(464 112)"><rect width="178" height="108" rx="10" fill="#2b3c48" stroke="#76a9a4"/><text x="16" y="27" fill="#d8b57a" font-weight="700">03</text><text x="16" y="53" fill="#f3efe6">FP16 GEMM</text><text x="16" y="77" fill="#b8c4c7">achieved TFLOP/s</text><text x="16" y="96" fill="#b8c4c7">shape efficiency</text></g>
+    <g transform="translate(670 112)"><rect width="178" height="108" rx="10" fill="#2b3c48" stroke="#76a9a4"/><text x="16" y="27" fill="#d8b57a" font-weight="700">04</text><text x="16" y="53" fill="#f3efe6">Batch sweep</text><text x="16" y="77" fill="#b8c4c7">rows/s and latency</text><text x="16" y="96" fill="#b8c4c7">reuse versus delay</text></g>
+    <g transform="translate(876 112)"><rect width="178" height="108" rx="10" fill="#514b54" stroke="#d8b57a"/><text x="16" y="27" fill="#d8b57a" font-weight="700">05</text><text x="16" y="53" fill="#f3efe6">Roofline</text><text x="16" y="77" fill="#b8c4c7">hypothesis</text><text x="16" y="96" fill="#b8c4c7">not proof</text></g>
+  </g>
+  <path d="M230 166h28M436 166h28M642 166h28M848 166h28" stroke="#9bb9b2" stroke-width="2"/>
+  <text x="52" y="265" fill="#9bb9b2" font-family="sans-serif" font-size="15">Output: a measured report with timing, traffic assumptions, plots, and questions for the next optimization.</text>
+</svg>
