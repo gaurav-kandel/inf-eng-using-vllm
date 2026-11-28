@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">Paged KV-cache block mapping</title>
+  <desc id="desc">Three logical cache blocks for request A map through a block table to noncontiguous physical blocks.</desc>
+  <rect width="1100" height="360" fill="#18232d"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d8b57a"/></marker></defs>
+  <text x="48" y="44" fill="#f3efe6" font-family="sans-serif" font-size="24" font-weight="700">Logical order does not require contiguous physical blocks</text>
+  <g font-family="sans-serif">
+    <text x="60" y="95" fill="#d8b57a" font-size="17" font-weight="700">Request A: 10 tokens</text>
+    <g><rect x="60" y="118" width="110" height="62" rx="8" fill="#76a9a4"/><rect x="180" y="118" width="110" height="62" rx="8" fill="#76a9a4"/><rect x="300" y="118" width="110" height="62" rx="8" fill="#76a9a4"/></g>
+    <g fill="#18232d" font-size="14" text-anchor="middle"><text x="115" y="145">A0</text><text x="115" y="166">tokens 0–3</text><text x="235" y="145">A1</text><text x="235" y="166">tokens 4–7</text><text x="355" y="145">A2</text><text x="355" y="166">tokens 8–9</text></g>
+    <path d="M410 149h100" stroke="#d8b57a" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="510" y="100" width="170" height="98" rx="10" fill="#2b3c48" stroke="#d8b57a"/><text x="595" y="130" text-anchor="middle" fill="#d8b57a" font-size="16" font-weight="700">Block table</text><text x="595" y="155" text-anchor="middle" fill="#f3efe6" font-size="13">A0 → P1</text><text x="595" y="175" text-anchor="middle" fill="#f3efe6" font-size="13">A1 → P4 · A2 → P3</text>
+    <path d="M680 149h100" stroke="#d8b57a" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="790" y="95" fill="#d8b57a" font-size="17" font-weight="700">Physical cache pool</text>
+    <g><rect x="790" y="118" width="58" height="62" fill="#514b54"/><rect x="856" y="118" width="58" height="62" fill="#76a9a4"/><rect x="922" y="118" width="58" height="62" fill="#2b3c48" stroke="#82949a"/><rect x="988" y="118" width="58" height="62" fill="#76a9a4"/></g>
+    <g font-size="13" text-anchor="middle"><text x="819" y="145" fill="#f3efe6">B0</text><text x="819" y="165" fill="#b8c4c7">P0</text><text x="885" y="145" fill="#18232d">A0</text><text x="885" y="165" fill="#18232d">P1</text><text x="951" y="145" fill="#b8c4c7">free</text><text x="951" y="165" fill="#b8c4c7">P2</text><text x="1017" y="145" fill="#18232d">A2</text><text x="1017" y="165" fill="#18232d">P3</text></g>
+    <rect x="856" y="210" width="58" height="62" fill="#d8b57a"/><text x="885" y="237" text-anchor="middle" fill="#18232d" font-size="13">A1</text><text x="885" y="257" text-anchor="middle" fill="#18232d" font-size="13">P4</text>
+    <rect x="922" y="210" width="58" height="62" fill="#2b3c48" stroke="#82949a"/><text x="951" y="247" text-anchor="middle" fill="#b8c4c7" font-size="13">free</text>
+    <text x="60" y="235" fill="#b8c4c7" font-size="14">Block size: 4 tokens</text><text x="60" y="262" fill="#b8c4c7" font-size="14">A2 uses 2 of 4 slots</text><text x="60" y="289" fill="#c99a8a" font-size="14">2 slots of internal fragmentation</text>
+    <text x="60" y="330" fill="#9bb9b2" font-size="14">The table preserves logical sequence order while physical blocks remain noncontiguous and share one pool.</text>
+  </g>
+</svg>

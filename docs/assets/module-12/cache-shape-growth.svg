@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 330" role="img" aria-labelledby="title desc">
+  <title id="title">KV cache shape growth</title>
+  <desc id="desc">Key and value cache tensors grow from 128 to 129 sequence positions after one decoded token is appended.</desc>
+  <rect width="1080" height="330" fill="#18232d"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d8b57a"/></marker></defs>
+  <text x="48" y="44" fill="#f3efe6" font-family="sans-serif" font-size="24" font-weight="700">One decode step grows the sequence dimension</text>
+  <g font-family="sans-serif">
+    <text x="72" y="95" fill="#d8b57a" font-size="17" font-weight="700">Before decode</text>
+    <rect x="72" y="116" width="270" height="58" rx="8" fill="#2b3c48" stroke="#76a9a4"/><text x="207" y="151" text-anchor="middle" fill="#f3efe6" font-size="15">K [1, 12, 128, 64]</text>
+    <rect x="72" y="190" width="270" height="58" rx="8" fill="#2b3c48" stroke="#76a9a4"/><text x="207" y="225" text-anchor="middle" fill="#f3efe6" font-size="15">V [1, 12, 128, 64]</text>
+
+    <path d="M342 182h94" stroke="#d8b57a" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="436" y="137" width="150" height="90" rx="10" fill="#d8b57a"/><text x="511" y="170" text-anchor="middle" fill="#18232d" font-size="15" font-weight="700">Append token</text><text x="511" y="197" text-anchor="middle" fill="#18232d" font-size="13">Knew + Vnew</text><text x="511" y="216" text-anchor="middle" fill="#18232d" font-size="12">[1,12,1,64]</text>
+    <path d="M586 182h94" stroke="#d8b57a" stroke-width="2" marker-end="url(#arrow)"/>
+
+    <text x="704" y="95" fill="#d8b57a" font-size="17" font-weight="700">After decode</text>
+    <rect x="704" y="116" width="300" height="58" rx="8" fill="#514b54" stroke="#d8b57a"/><text x="854" y="151" text-anchor="middle" fill="#f3efe6" font-size="15">K [1, 12, 129, 64]</text>
+    <rect x="704" y="190" width="300" height="58" rx="8" fill="#514b54" stroke="#d8b57a"/><text x="854" y="225" text-anchor="middle" fill="#f3efe6" font-size="15">V [1, 12, 129, 64]</text>
+    <text x="72" y="292" fill="#9bb9b2" font-size="14">The batch, KV-head, and head-dimension axes stay fixed; only cached token count grows.</text>
+  </g>
+</svg>
