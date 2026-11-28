@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="t d">
+<title id="t">Transient activation peak</title><desc id="d">Memory rises during a forward pass, peaks, and returns near baseline before an end snapshot.</desc>
+<rect width="1200" height="480" rx="28" fill="#111827"/><text x="70" y="65" fill="#f8fafc" font-family="Inter,Arial" font-size="27" font-weight="700">Peak memory decides whether the operation fits</text>
+<path d="M90 385H1120M90 100V385" stroke="#475569" stroke-width="2"/><path d="M90 330 C220 325 250 320 320 285 S440 210 515 125 S625 215 700 268 S820 325 900 330 L1120 330" fill="none" stroke="#8275a5" stroke-width="8"/>
+<path d="M515 125V385" stroke="#c39a5b" stroke-width="2" stroke-dasharray="8 8"/><circle cx="515" cy="125" r="10" fill="#c39a5b"/><text x="535" y="117" fill="#e2c28f" font-family="Inter,Arial" font-size="20" font-weight="700">peak allocated</text>
+<circle cx="1010" cy="330" r="9" fill="#5b8f8a"/><text x="1000" y="305" fill="#9ec5c1" font-family="Inter,Arial" font-size="19" text-anchor="middle">end snapshot</text>
+<text x="605" y="438" fill="#94a3b8" font-family="Inter,Arial" font-size="18" text-anchor="middle">forward-pass time →</text><text x="45" y="255" fill="#94a3b8" font-family="Inter,Arial" font-size="18" text-anchor="middle" transform="rotate(-90 45 255)">live tensor memory</text>
+<text x="160" y="310" fill="#9ec5c1" font-family="Inter,Arial" font-size="17">resident baseline</text>
+</svg>
