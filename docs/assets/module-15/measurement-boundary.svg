@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 330" role="img" aria-labelledby="title desc">
+  <title id="title">Local and production measurement boundaries</title><desc id="desc">A local model benchmark measures model execution; a production serving benchmark also includes client, network, queue and streaming boundaries.</desc>
+  <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#eef2f3}.label{font-size:22px;font-weight:600}.small{font-size:18px;fill:#b5c5c7}.local{fill:#71809a}.prod{fill:#78b7ad}.value{font-size:18px;fill:#17242d;font-weight:700}</style>
+  <rect width="1200" height="330" rx="20" fill="#17242d"/>
+  <text x="54" y="48" class="label">What does the clock include?</text><text x="54" y="78" class="small">The same metric name can describe different measurement boundaries.</text>
+  <text x="54" y="135" class="small">Local loop</text><rect x="245" y="105" width="400" height="52" rx="10" class="local"/><text x="445" y="138" class="value" text-anchor="middle">model forward + Python timing</text>
+  <text x="54" y="230" class="small">Serving benchmark</text><rect x="245" y="200" width="170" height="52" rx="10" class="prod"/><rect x="415" y="200" width="170" height="52" rx="10" class="prod"/><rect x="585" y="200" width="170" height="52" rx="10" class="prod"/><rect x="755" y="200" width="170" height="52" rx="10" class="prod"/><g class="value" text-anchor="middle"><text x="330" y="233">client</text><text x="500" y="233">network</text><text x="670" y="233">queue</text><text x="840" y="233">stream</text></g><text x="950" y="233" class="small">+ model</text>
+</svg>

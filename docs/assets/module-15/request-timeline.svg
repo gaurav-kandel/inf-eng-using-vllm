@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" role="img" aria-labelledby="title desc">
+  <title id="title">Request timeline</title><desc id="desc">A request starts at zero milliseconds, then first, second, third and fourth tokens arrive at 400, 450, 500 and 575 milliseconds.</desc>
+  <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#eef2f3} .small{font-size:18px;fill:#b5c5c7}.label{font-size:22px;font-weight:600}.time{font-size:20px;fill:#d9b36c} .line{stroke:#839598;stroke-width:4}.tick{stroke:#839598;stroke-width:3}.dot{fill:#78b7ad;stroke:#17242d;stroke-width:5}</style>
+  <rect width="1200" height="300" rx="20" fill="#17242d"/>
+  <text x="54" y="48" class="label">One streamed request</text><text x="54" y="78" class="small">The first output defines TTFT; later gaps define ITL.</text>
+  <line x1="100" y1="165" x2="1110" y2="165" class="line"/>
+  <g class="tick"><line x1="100" y1="145" x2="100" y2="185"/><line x1="500" y1="145" x2="500" y2="185"/><line x1="650" y1="145" x2="650" y2="185"/><line x1="800" y1="145" x2="800" y2="185"/><line x1="1025" y1="145" x2="1025" y2="185"/></g>
+  <g class="dot"><circle cx="100" cy="165" r="11"/><circle cx="500" cy="165" r="11"/><circle cx="650" cy="165" r="11"/><circle cx="800" cy="165" r="11"/><circle cx="1025" cy="165" r="11"/></g>
+  <g class="time" text-anchor="middle"><text x="100" y="225">0 ms</text><text x="500" y="225">400 ms</text><text x="650" y="225">450 ms</text><text x="800" y="225">500 ms</text><text x="1025" y="225">575 ms</text></g>
+  <g class="small" text-anchor="middle"><text x="100" y="125">request</text><text x="500" y="125">token 1</text><text x="650" y="125">token 2</text><text x="800" y="125">token 3</text><text x="1025" y="125">token 4</text></g>
+  <text x="300" y="112" class="small" text-anchor="middle">TTFT = 400 ms</text><text x="725" y="265" class="small" text-anchor="middle">ITL gaps: 50 ms · 50 ms · 75 ms</text>
+</svg>

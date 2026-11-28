@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc">
+  <title id="title">Batching throughput tradeoff</title><desc id="desc">Batch one has lower step time and per user interval; batch sixteen has higher aggregate throughput but slower per user pacing.</desc>
+  <style>text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#eef2f3}.label{font-size:22px;font-weight:600}.small{font-size:18px;fill:#b5c5c7}.head{font-size:20px;fill:#d9b36c;font-weight:700}.bar1{fill:#78b7ad}.bar2{fill:#71809a}.value{font-size:19px;fill:#17242d;font-weight:700}</style>
+  <rect width="1200" height="390" rx="20" fill="#17242d"/><text x="54" y="50" class="label">Batch size changes the unit of work</text><text x="54" y="82" class="small">Illustrative steady-state decode arithmetic, not a T4 measurement.</text>
+  <text x="330" y="128" class="head" text-anchor="middle">Batch 1</text><text x="850" y="128" class="head" text-anchor="middle">Batch 16</text>
+  <rect x="120" y="155" width="420" height="44" rx="10" class="bar1"/><rect x="640" y="155" width="420" height="44" rx="10" class="bar2"/><text x="330" y="184" class="value" text-anchor="middle">50 aggregate tok/s · 50 per user</text><text x="850" y="184" class="value" text-anchor="middle">267 aggregate tok/s · 16.7 per user</text>
+  <text x="120" y="250" class="small">20 ms decode step</text><text x="640" y="250" class="small">60 ms decode step</text><line x1="120" y1="278" x2="1060" y2="278" stroke="#839598" stroke-width="3"/><text x="120" y="320" class="small">Choose the operating point from user SLOs and capacity goals.</text>
+</svg>
