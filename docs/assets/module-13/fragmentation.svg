@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="470" viewBox="0 0 1200 470" role="img" aria-labelledby="t d">
+<title id="t">Fragmented allocator blocks</title><desc id="d">Separated free blocks have enough total space but cannot satisfy one larger contiguous allocation.</desc>
+<rect width="1200" height="470" rx="28" fill="#111827"/><text x="70" y="65" fill="#f8fafc" font-family="Inter,Arial" font-size="30" font-weight="700">Enough free in total can still be the wrong shape</text>
+<g transform="translate(70 135)" font-family="Inter,Arial"><text y="-20" fill="#cbd5e1" font-size="20">Allocator segment</text><rect width="1020" height="110" rx="14" fill="#26354a"/>
+<rect x="10" y="10" width="170" height="90" rx="8" fill="#5b8f8a"/><rect x="190" y="10" width="100" height="90" rx="8" fill="#8275a5"/><rect x="300" y="10" width="210" height="90" rx="8" fill="#5b8f8a"/><rect x="520" y="10" width="120" height="90" rx="8" fill="#8275a5"/><rect x="650" y="10" width="200" height="90" rx="8" fill="#5b8f8a"/><rect x="860" y="10" width="150" height="90" rx="8" fill="#8275a5"/>
+<g fill="white" text-anchor="middle" font-size="17" font-weight="700"><text x="95" y="61">live</text><text x="240" y="61">free</text><text x="405" y="61">live</text><text x="580" y="61">free</text><text x="750" y="61">live</text><text x="935" y="61">free</text></g>
+<rect x="290" y="195" width="440" height="76" rx="12" fill="none" stroke="#c39a5b" stroke-width="4"/><text x="510" y="242" fill="#e2c28f" font-size="20" text-anchor="middle" font-weight="700">one requested block</text><path d="M510 178V133" stroke="#c39a5b" stroke-width="3"/><path d="m500 143 10-14 10 14" fill="none" stroke="#c39a5b" stroke-width="3"/></g>
+<text x="70" y="430" fill="#94a3b8" font-family="Inter,Arial" font-size="18">Diagnosis needs allocator evidence—the reserved/allocated gap alone is not proof.</text>
+</svg>

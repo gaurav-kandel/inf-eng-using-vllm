@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="500" viewBox="0 0 1200 500" role="img" aria-labelledby="t d">
+<title id="t">Allocated, reserved, external, and free GPU memory</title><desc id="d">Nested regions show live tensors inside PyTorch reserved memory, alongside external use and device free memory.</desc>
+<rect width="1200" height="500" rx="28" fill="#111827"/><text x="70" y="65" fill="#f8fafc" font-family="Inter,Arial" font-size="27" font-weight="700">Allocated, reserved, and device-free memory</text>
+<g font-family="Inter,Arial"><rect x="70" y="115" width="1060" height="235" rx="18" fill="#26354a" stroke="#64748b" stroke-width="2"/><text x="90" y="147" fill="#cbd5e1" font-size="18">device total</text>
+<rect x="90" y="170" width="650" height="145" rx="14" fill="#3b4660" stroke="#8275a5" stroke-width="3"/><text x="110" y="202" fill="#d8d2e8" font-size="18">PyTorch reserved</text>
+<rect x="110" y="220" width="420" height="70" rx="10" fill="#5b8f8a"/><text x="320" y="263" fill="white" text-anchor="middle" font-size="20" font-weight="700">allocated · live tensors</text>
+<rect x="545" y="220" width="175" height="70" rx="10" fill="#8275a5"/><text x="632" y="250" fill="white" text-anchor="middle" font-size="16">cached</text><text x="632" y="273" fill="white" text-anchor="middle" font-size="16">unused</text>
+<rect x="760" y="170" width="145" height="145" rx="12" fill="#c39a5b"/><text x="832" y="238" fill="#111827" text-anchor="middle" font-size="17" font-weight="700">context,</text><text x="832" y="262" fill="#111827" text-anchor="middle" font-size="17" font-weight="700">libraries,</text><text x="832" y="286" fill="#111827" text-anchor="middle" font-size="17" font-weight="700">other apps</text>
+<rect x="925" y="170" width="185" height="145" rx="12" fill="#172033"/><text x="1017" y="250" fill="#cbd5e1" text-anchor="middle" font-size="20" font-weight="700">device free</text>
+<text x="70" y="405" fill="#94a3b8" font-size="18">empty_cache() can return cached-unused blocks; it cannot release live tensors.</text><text x="70" y="438" fill="#94a3b8" font-size="18">Device tools see the full bar. PyTorch counters describe only allocator-managed regions.</text></g>
+</svg>
