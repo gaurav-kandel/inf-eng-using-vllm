@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" role="img" aria-labelledby="title desc">
+  <title id="title">Dynamic batching admission window</title><desc id="desc">Requests A, B, and C arrive during a 10 millisecond collection window and launch together; D arrives after the boundary and waits.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#c7d2de"/></marker></defs>
+  <rect width="1200" height="390" rx="20" fill="#182330"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,sans-serif"><text x="58" y="50" fill="#f4f0e8" font-size="26" font-weight="700">Dynamic batching: collect, then launch</text>
+  <line x1="140" y1="185" x2="1080" y2="185" stroke="#8a9db1" stroke-width="3" marker-end="url(#arrow)"/><g fill="#c7d2de" font-size="16"><text x="137" y="218">0 ms</text><text x="485" y="218">10 ms</text><text x="1000" y="218">time</text></g>
+  <rect x="140" y="103" width="390" height="52" rx="10" fill="#32495a" stroke="#76b9b0" stroke-width="2"/><text x="335" y="136" text-anchor="middle" fill="#76b9b0" font-size="18" font-weight="700">admission window</text>
+  <g fill="#d9b872" stroke="#182330" stroke-width="3"><circle cx="220" cy="185" r="20"/><circle cx="330" cy="185" r="20"/><circle cx="445" cy="185" r="20"/></g><g fill="#182330" font-size="16" text-anchor="middle"><text x="220" y="191">A</text><text x="330" y="191">B</text><text x="445" y="191">C</text></g>
+  <line x1="530" y1="82" x2="530" y2="278" stroke="#76b9b0" stroke-width="3" stroke-dasharray="8 7"/><text x="552" y="95" fill="#76b9b0" font-size="17" font-weight="700">launch batch A+B+C</text>
+  <circle cx="760" cy="185" r="20" fill="#ba8f66" stroke="#182330" stroke-width="3"/><text x="760" y="191" text-anchor="middle" fill="#182330" font-size="16">D</text><text x="735" y="145" fill="#c7d2de" font-size="16">arrives after boundary</text>
+  <path d="M780 185 C850 185 875 268 950 268" fill="none" stroke="#ba8f66" stroke-width="2" marker-end="url(#arrow)"/><text x="930" y="302" fill="#ba8f66" font-size="17" font-weight="700">waits for next batch</text>
+  </g>
+</svg>

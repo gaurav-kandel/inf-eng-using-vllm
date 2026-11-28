@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="t d">
+<title id="t">Throughput and latency trade-off</title><desc id="d">As batch size rises, aggregate throughput rises while per-request token latency also rises in an illustrative curve.</desc>
+<rect width="1100" height="440" rx="28" fill="#111827"/><text x="60" y="60" fill="#f8fafc" font-family="Inter,Arial" font-size="26" font-weight="700">Batching trades per-request latency for throughput</text>
+<path d="M100 350H850M100 350V110" stroke="#64748b" stroke-width="2"/><path d="M170 315 C300 250 420 210 540 175 S720 130 820 120" fill="none" stroke="#5b8f8a" stroke-width="7"/><path d="M170 150 C300 175 420 205 540 235 S720 275 820 305" fill="none" stroke="#c39a5b" stroke-width="7"/>
+<g fill="#f8fafc" font-family="Inter,Arial" font-size="18"><text x="100" y="390">batch size →</text><text x="170" y="337" fill="#9ec5bf">aggregate throughput</text><text x="470" y="330" fill="#e2c28f">per-request latency</text><text x="170" y="405" fill="#94a3b8">Illustrative shape; measure the real curve.</text></g>
+</svg>

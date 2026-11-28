@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="title desc">
+  <title id="title">One row versus sixteen rows in a shared projection</title>
+  <desc id="desc">Two panels show one hidden-state row and sixteen hidden-state rows using the same weight matrix.</desc>
+  <defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L9,3 L0,6 Z" fill="#c7d2de"/></marker></defs>
+  <rect width="1200" height="430" rx="20" fill="#182330"/>
+  <text x="54" y="48" fill="#f4f0e8" font-family="-apple-system,BlinkMacSystemFont,sans-serif" font-size="26" font-weight="700">Same weights, more token rows per launch</text>
+  <g font-family="-apple-system,BlinkMacSystemFont,sans-serif">
+    <rect x="54" y="82" width="510" height="292" rx="16" fill="#223141" stroke="#526579"/>
+    <rect x="636" y="82" width="510" height="292" rx="16" fill="#223141" stroke="#526579"/>
+    <text x="82" y="122" fill="#d9b872" font-size="22" font-weight="700">One request</text>
+    <text x="664" y="122" fill="#76b9b0" font-size="22" font-weight="700">Sixteen requests</text>
+    <rect x="92" y="166" width="116" height="42" rx="7" fill="#8a9db1"/>
+    <text x="150" y="193" text-anchor="middle" fill="#182330" font-size="18">X [1 × 4096]</text>
+    <line x1="220" y1="187" x2="310" y2="187" stroke="#c7d2de" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="326" y="150" width="158" height="74" rx="8" fill="#ba8f66"/>
+    <text x="405" y="181" text-anchor="middle" fill="#182330" font-size="18">W</text><text x="405" y="205" text-anchor="middle" fill="#182330" font-size="15">[4096 × 4096]</text>
+    <rect x="674" y="148" width="118" height="126" rx="7" fill="#76b9b0"/>
+    <g fill="#182330"><rect x="690" y="163" width="86" height="5"/><rect x="690" y="180" width="86" height="5"/><rect x="690" y="197" width="86" height="5"/><rect x="690" y="214" width="86" height="5"/><rect x="690" y="231" width="86" height="5"/><rect x="690" y="248" width="86" height="5"/></g>
+    <text x="733" y="300" text-anchor="middle" fill="#c7d2de" font-size="16">X [16 × 4096]</text>
+    <line x1="806" y1="211" x2="896" y2="211" stroke="#c7d2de" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="912" y="174" width="158" height="74" rx="8" fill="#ba8f66"/>
+    <text x="991" y="205" text-anchor="middle" fill="#182330" font-size="18">W</text><text x="991" y="229" text-anchor="middle" fill="#182330" font-size="15">shared weights</text>
+    <text x="82" y="336" fill="#c7d2de" font-size="16">Less work per launch</text>
+    <text x="664" y="336" fill="#c7d2de" font-size="16">More parallel work and reuse</text>
+  </g>
+</svg>

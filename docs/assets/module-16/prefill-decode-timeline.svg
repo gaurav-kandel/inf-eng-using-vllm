@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="430" viewBox="0 0 1100 430" role="img" aria-labelledby="t d">
+<title id="t">Prefill and cached decode timeline</title><desc id="d">A long prefill phase produces the first token, followed by shorter decode steps that reuse the KV cache.</desc>
+<rect width="1100" height="430" rx="28" fill="#111827"/><text x="60" y="60" fill="#f8fafc" font-family="Inter,Arial" font-size="27" font-weight="700">One prompt, then one token at a time</text>
+<rect x="80" y="150" width="320" height="90" rx="12" fill="#5b8f8a"/><rect x="420" y="150" width="110" height="90" rx="12" fill="#8275a5"/><rect x="545" y="150" width="110" height="90" rx="12" fill="#8275a5"/><rect x="670" y="150" width="110" height="90" rx="12" fill="#8275a5"/>
+<g fill="white" font-family="Inter,Arial" text-anchor="middle"><text x="240" y="190" font-size="22" font-weight="700">Prefill</text><text x="240" y="218" font-size="16">prompt + KV cache</text><text x="475" y="203" font-size="16">decode 1</text><text x="600" y="203" font-size="16">decode 2</text><text x="725" y="203" font-size="16">decode 3</text></g>
+<path d="M80 292H700" stroke="#64748b" stroke-width="3"/><g fill="#c39a5b"><circle cx="400" cy="292" r="8"/><circle cx="525" cy="292" r="8"/><circle cx="650" cy="292" r="8"/></g><g fill="#e2c28f" font-family="Inter,Arial" font-size="17" text-anchor="middle"><text x="400" y="330">token 1</text><text x="525" y="330">token 2</text><text x="650" y="330">token 3</text></g>
+<text x="90" y="385" fill="#94a3b8" font-family="Inter,Arial" font-size="18">TTFT includes prefill and first-token selection; TPOT uses the intervals after token 1.</text>
+</svg>
