@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" role="img" aria-labelledby="title desc">
+  <title id="title">Seven-billion-parameter FP16 model fit</title>
+  <desc id="desc">A seven-billion-parameter FP16 model uses about 14 GB, leaving little headroom on a T4 and much more on larger GPUs.</desc>
+  <rect width="1000" height="350" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="42" font-size="24" font-weight="700">A 7B FP16 model needs about 14 GB for weights</text>
+    <text x="40" y="72" font-size="15" fill="#b9c5cb">The remaining capacity must hold KV cache, activations, workspace, and allocator headroom.</text>
+    <g><rect x="80" y="120" width="220" height="150" rx="10" fill="#30404c" stroke="#7fb5ad" stroke-width="2"/><rect x="80" y="140" width="192" height="110" rx="6" fill="#8a769b"/><rect x="360" y="120" width="220" height="150" rx="10" fill="#30404c" stroke="#7fb5ad" stroke-width="2"/><rect x="360" y="140" width="38" height="110" rx="6" fill="#8a769b"/><rect x="640" y="120" width="220" height="150" rx="10" fill="#30404c" stroke="#7fb5ad" stroke-width="2"/><rect x="640" y="140" width="38" height="110" rx="6" fill="#8a769b"/></g>
+    <g text-anchor="middle"><text x="190" y="108" font-size="19">T4 · 16 GB</text><text x="190" y="200" font-size="17" fill="#17212b">14 GB weights</text><text x="470" y="108" font-size="19">A100 · 80 GB</text><text x="470" y="200" font-size="17" fill="#d7b879">14 GB weights</text><text x="750" y="108" font-size="19">H100 · 80 GB</text><text x="750" y="200" font-size="17" fill="#d7b879">14 GB weights</text></g>
+    <text x="40" y="320" font-size="14" fill="#b9c5cb">Weight fit is necessary but not sufficient for a useful serving configuration.</text>
+  </g>
+</svg>

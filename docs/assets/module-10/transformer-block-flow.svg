@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">Transformer block flow</title>
+  <desc id="desc">A hidden state passes through normalized causal attention and a normalized MLP, with residual additions returning the original shape.</desc>
+  <rect width="1100" height="360" fill="#18232d"/>
+  <text x="48" y="44" fill="#f3efe6" font-family="sans-serif" font-size="24" font-weight="700">One block: two residual branches, one shape contract</text>
+  <g font-family="sans-serif">
+    <rect x="50" y="130" width="170" height="76" rx="10" fill="#76a9a4"/><text x="84" y="162" fill="#18232d" font-size="15" font-weight="700">Input X</text><text x="84" y="187" fill="#18232d" font-size="14">[B, T, 768]</text>
+    <path d="M220 168h48" stroke="#d8b57a" stroke-width="2"/>
+    <rect x="268" y="92" width="200" height="150" rx="10" fill="#2b3c48" stroke="#76a9a4"/><text x="300" y="124" fill="#f3efe6" font-size="15" font-weight="700">Attention branch</text><text x="300" y="152" fill="#b8c4c7" font-size="14">LayerNorm → QKV</text><text x="300" y="178" fill="#b8c4c7" font-size="14">causal attention</text><text x="300" y="204" fill="#b8c4c7" font-size="14">output projection</text><text x="300" y="228" fill="#d8b57a" font-size="13">+ residual X</text>
+    <path d="M468 168h48" stroke="#d8b57a" stroke-width="2"/>
+    <rect x="516" y="92" width="200" height="150" rx="10" fill="#2b3c48" stroke="#76a9a4"/><text x="548" y="124" fill="#f3efe6" font-size="15" font-weight="700">MLP branch</text><text x="548" y="152" fill="#b8c4c7" font-size="14">LayerNorm</text><text x="548" y="178" fill="#b8c4c7" font-size="14">768 → 3072</text><text x="548" y="204" fill="#b8c4c7" font-size="14">GELU → 768</text><text x="548" y="228" fill="#d8b57a" font-size="13">+ residual</text>
+    <path d="M716 168h48" stroke="#d8b57a" stroke-width="2"/>
+    <rect x="764" y="130" width="270" height="76" rx="10" fill="#76a9a4"/><text x="822" y="162" fill="#18232d" font-size="15" font-weight="700">Output</text><text x="822" y="187" fill="#18232d" font-size="14">[B, T, 768]</text>
+  </g>
+  <text x="50" y="295" fill="#9bb9b2" font-family="sans-serif" font-size="14">Intermediate tensors expand or change layout; the block’s external shape remains stable for stacking.</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 330" role="img" aria-labelledby="title desc">
+  <title id="title">LLM inference lifecycle</title>
+  <desc id="desc">Text is tokenized, embedded, processed by Transformer blocks, projected to logits, selected as a token, and sent through cached decoding.</desc>
+  <rect width="1120" height="330" fill="#18232d"/>
+  <text x="48" y="45" fill="#f3efe6" font-family="sans-serif" font-size="24" font-weight="700">From characters to the next token</text>
+  <text x="48" y="73" fill="#b8c4c7" font-family="sans-serif" font-size="15">CPU preparation feeds GPU computation; the selected token closes the autoregressive loop.</text>
+  <g font-family="sans-serif" font-size="14">
+    <g transform="translate(45 120)"><rect width="145" height="95" rx="10" fill="#514b54" stroke="#d8b57a"/><text x="18" y="31" fill="#d8b57a" font-weight="700">1</text><text x="18" y="58" fill="#f3efe6">Text</text><text x="18" y="80" fill="#b8c4c7">CPU / string</text></g>
+    <g transform="translate(220 120)"><rect width="145" height="95" rx="10" fill="#514b54" stroke="#d8b57a"/><text x="18" y="31" fill="#d8b57a" font-weight="700">2</text><text x="18" y="58" fill="#f3efe6">Token IDs</text><text x="18" y="80" fill="#b8c4c7">[B, T]</text></g>
+    <g transform="translate(395 120)"><rect width="145" height="95" rx="10" fill="#2b3c48" stroke="#76a9a4"/><text x="18" y="31" fill="#d8b57a" font-weight="700">3</text><text x="18" y="58" fill="#f3efe6">Embeddings</text><text x="18" y="80" fill="#b8c4c7">[B, T, H]</text></g>
+    <g transform="translate(570 120)"><rect width="145" height="95" rx="10" fill="#2b3c48" stroke="#76a9a4"/><text x="18" y="31" fill="#d8b57a" font-weight="700">4</text><text x="18" y="58" fill="#f3efe6">Transformer</text><text x="18" y="80" fill="#b8c4c7">attention + MLP</text></g>
+    <g transform="translate(745 120)"><rect width="145" height="95" rx="10" fill="#2b3c48" stroke="#76a9a4"/><text x="18" y="31" fill="#d8b57a" font-weight="700">5</text><text x="18" y="58" fill="#f3efe6">Logits</text><text x="18" y="80" fill="#b8c4c7">[B, V]</text></g>
+    <g transform="translate(920 120)"><rect width="145" height="95" rx="10" fill="#514b54" stroke="#d8b57a"/><text x="18" y="31" fill="#d8b57a" font-weight="700">6</text><text x="18" y="58" fill="#f3efe6">Select + repeat</text><text x="18" y="80" fill="#b8c4c7">new token + KV</text></g>
+  </g>
+  <path d="M190 168h30M365 168h30M540 168h30M715 168h30M890 168h30" stroke="#9bb9b2" stroke-width="2"/>
+  <path d="M993 228 C993 280 640 286 640 225" fill="none" stroke="#d8b57a" stroke-width="2" stroke-dasharray="7 6"/>
+  <text x="670" y="296" fill="#d8b57a" font-family="sans-serif" font-size="14">cached decode reuses earlier K/V</text>
+</svg>

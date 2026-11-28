@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+  <title id="title">Eight warps in a 256-thread block</title>
+  <desc id="desc">A 256-thread CUDA block is divided into eight groups of 32 threads.</desc>
+  <rect width="1000" height="330" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="42" font-size="24" font-weight="700">256 threads = 8 warps</text>
+    <text x="40" y="72" font-size="15" fill="#b9c5cb">A warp is a 32-thread scheduling group.</text>
+    <g stroke="#7fb5ad" stroke-width="2">
+      <rect x="50" y="108" width="110" height="160" rx="8" fill="#8a769b"/><rect x="170" y="108" width="110" height="160" rx="8" fill="#2d4650"/><rect x="290" y="108" width="110" height="160" rx="8" fill="#8a769b"/><rect x="410" y="108" width="110" height="160" rx="8" fill="#2d4650"/><rect x="530" y="108" width="110" height="160" rx="8" fill="#8a769b"/><rect x="650" y="108" width="110" height="160" rx="8" fill="#2d4650"/><rect x="770" y="108" width="110" height="160" rx="8" fill="#8a769b"/><rect x="890" y="108" width="70" height="160" rx="8" fill="#2d4650"/>
+    </g>
+    <g text-anchor="middle" font-size="16"><text x="105" y="145" fill="#17212b">Warp 0</text><text x="105" y="184" fill="#17212b">T0–31</text><text x="225" y="145">Warp 1</text><text x="225" y="184">T32–63</text><text x="345" y="145" fill="#17212b">Warp 2</text><text x="345" y="184" fill="#17212b">T64–95</text><text x="465" y="145">Warp 3</text><text x="465" y="184">T96–127</text><text x="585" y="145" fill="#17212b">Warp 4</text><text x="585" y="184" fill="#17212b">T128–159</text><text x="705" y="145">Warp 5</text><text x="705" y="184">T160–191</text><text x="825" y="145" fill="#17212b">Warp 6</text><text x="825" y="184" fill="#17212b">T192–223</text><text x="925" y="145">Warp 7</text><text x="925" y="184">T224–255</text></g>
+    <text x="40" y="305" font-size="14" fill="#b9c5cb">Threads are logical work items; warps share a scheduling path while using the SM's execution resources.</text>
+  </g>
+</svg>

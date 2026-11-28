@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 330" role="img" aria-labelledby="title desc">
+  <title id="title">Two-dimensional CUDA indexing</title>
+  <desc id="desc">Thread coordinates x equals 3 and y equals 2 map to row-major index 13 in a width-five array.</desc>
+  <rect width="1000" height="330" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="42" font-size="24" font-weight="700">2D coordinates become one row-major index</text>
+    <text x="40" y="72" font-size="15" fill="#b9c5cb">For width W=5, coordinate (x=3, y=2) maps to index y×W+x = 13.</text>
+    <g stroke="#7fb5ad" stroke-width="2">
+      <rect x="90" y="110" width="360" height="160" rx="8" fill="#2d4650"/>
+      <path d="M162 110 V270 M234 110 V270 M306 110 V270 M378 110 V270 M90 150 H450 M90 190 H450 M90 230 H450"/>
+    </g>
+    <g text-anchor="middle" font-size="15"><text x="126" y="136">0</text><text x="198" y="136">1</text><text x="270" y="136">2</text><text x="342" y="136">3</text><text x="414" y="136">4</text><text x="126" y="176">5</text><text x="198" y="176">6</text><text x="270" y="176">7</text><text x="342" y="176">8</text><text x="414" y="176">9</text><text x="126" y="216">10</text><text x="198" y="216">11</text><text x="270" y="216">12</text><text x="342" y="216" fill="#d7b879" font-weight="700">13</text><text x="414" y="216">14</text><text x="126" y="256">15</text><text x="198" y="256">16</text><text x="270" y="256">17</text><text x="342" y="256">18</text><text x="414" y="256">19</text></g>
+    <rect x="560" y="120" width="350" height="120" rx="10" fill="#8a769b" stroke="#d7b879" stroke-width="2"/><text x="735" y="162" text-anchor="middle" font-size="20" fill="#17212b">i = y × W + x</text><text x="735" y="202" text-anchor="middle" font-size="20" fill="#17212b">2 × 5 + 3 = 13</text>
+  </g>
+</svg>

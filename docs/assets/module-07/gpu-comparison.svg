@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 360" role="img" aria-labelledby="title desc">
+  <title id="title">Representative T4 A100 and H100 comparison</title>
+  <desc id="desc">Three representative accelerators increase in memory capacity, bandwidth, compute, and precision capability.</desc>
+  <rect width="1000" height="360" rx="18" fill="#17212b"/>
+  <g font-family="Arial, sans-serif" fill="#eef2f4">
+    <text x="40" y="42" font-size="24" font-weight="700">Hardware capability is multidimensional</text>
+    <text x="40" y="72" font-size="15" fill="#b9c5cb">Capacity, bandwidth, compute, and supported precision all shape the choice.</text>
+    <rect x="50" y="110" width="270" height="190" rx="12" fill="#2d4650" stroke="#7fb5ad" stroke-width="2"/><rect x="365" y="110" width="270" height="190" rx="12" fill="#30404c" stroke="#7fb5ad" stroke-width="2"/><rect x="680" y="110" width="270" height="190" rx="12" fill="#8a769b" stroke="#d7b879" stroke-width="2"/>
+    <g text-anchor="middle"><text x="185" y="148" font-size="22" font-weight="700">T4</text><text x="185" y="180" font-size="15" fill="#b9c5cb">16 GB · ~320 GB/s</text><text x="185" y="210" font-size="15" fill="#d7b879">FP16 / INT8</text><text x="185" y="245" font-size="15" fill="#b9c5cb">efficient learning + small models</text><text x="500" y="148" font-size="22" font-weight="700">A100</text><text x="500" y="180" font-size="15" fill="#b9c5cb">80 GB · ~2,039 GB/s</text><text x="500" y="210" font-size="15" fill="#d7b879">BF16 / TF32 / FP16</text><text x="500" y="245" font-size="15" fill="#b9c5cb">large memory + bandwidth</text><text x="815" y="148" font-size="22" font-weight="700" fill="#17212b">H100</text><text x="815" y="180" font-size="15" fill="#17212b">80 GB · ~3,350 GB/s</text><text x="815" y="210" font-size="15" fill="#17212b">FP8 Transformer Engine</text><text x="815" y="245" font-size="15" fill="#17212b">demanding throughput</text></g>
+    <text x="40" y="335" font-size="14" fill="#b9c5cb">Representative variants only; exact results depend on model, kernel, software, and interconnect.</text>
+  </g>
+</svg>
