@@ -1,10 +1,10 @@
-# Training Models Primer — Agent Playbook
+# Inference Engineering with vLLM — Agent Playbook
 
 ## Mission
 
-This repository is a visual, module-by-module handbook for deep-learning training engineering, GPU systems, and LLM training. Every file under `docs/` should read like a polished chapter that a learner can study independently.
+This repository is a visual, module-by-module handbook for LLM inference engineering, GPU systems, and production-minded serving with vLLM as the reference engine. Every file under `docs/` should read like a polished chapter that a learner can study independently.
 
-When a new module is added, process it completely: clean the source, improve the explanation, add useful visuals, extract practical code into a notebook, and validate the result.
+When a new module is added, process it completely: clean the source, improve the explanation, connect the ideas to inference-engine behavior and vLLM where relevant, add useful visuals, extract practical code into a notebook, and validate the result.
 
 ## Repository layout
 
@@ -38,7 +38,7 @@ If the source file is empty or incomplete, report that instead of inventing a fu
 
 ## Writing and layout rules
 
-- Use a concise title such as `Module 01 — Anatomy of One LLM Training Step`.
+- Use a concise title such as `Module 01 — Anatomy of One LLM Inference Request`.
 - Do not use curriculum-count wording such as `Module 1 of 40` or `Module 01 of 40`.
 - Avoid unnecessary references to specific future module numbers.
 - Start with a short orientation and a clear central idea.
@@ -70,7 +70,7 @@ Visuals should help the learner see what changes, what flows, or what must be in
 Example:
 
 ```markdown
-![The five stages of one training step](assets/module-01/training-step-flow.svg)
+![The stages of one inference request](assets/module-09/inference-lifecycle.svg)
 ```
 
 ## Notebook rules
