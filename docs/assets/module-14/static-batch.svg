@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Static batch schedule</title><desc id="desc">Four fixed request rows run for five iterations; finished request slots become idle and are not refilled.</desc>
+  <rect width="1200" height="520" rx="20" fill="#182330"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,sans-serif"><text x="58" y="50" fill="#f4f0e8" font-size="26" font-weight="700">Static batch: the cohort lasts as long as its longest request</text>
+  <text x="285" y="92" fill="#c7d2de" font-size="16">iteration</text>
+  <g fill="#c7d2de" font-size="16"><text x="417" y="92">1</text><text x="547" y="92">2</text><text x="677" y="92">3</text><text x="807" y="92">4</text><text x="937" y="92">5</text></g>
+  <g fill="#c7d2de" font-size="18" font-weight="700"><text x="106" y="143">A · 5</text><text x="106" y="213">B · 2</text><text x="106" y="283">C · 4</text><text x="106" y="353">D · 1</text></g>
+  <g stroke="#526579" stroke-width="1"><path d="M250 108V390"/><path d="M380 108V390"/><path d="M510 108V390"/><path d="M640 108V390"/><path d="M770 108V390"/><path d="M900 108V390"/><path d="M1030 108V390"/></g>
+  <g fill="#76b9b0"><rect x="390" y="119" width="105" height="42" rx="7"/><rect x="520" y="119" width="105" height="42" rx="7"/><rect x="650" y="119" width="105" height="42" rx="7"/><rect x="780" y="119" width="105" height="42" rx="7"/><rect x="910" y="119" width="105" height="42" rx="7"/></g>
+  <g fill="#76b9b0"><rect x="390" y="189" width="105" height="42" rx="7"/><rect x="520" y="189" width="105" height="42" rx="7"/><rect x="650" y="189" width="105" height="42" rx="7"/><rect x="780" y="189" width="105" height="42" rx="7"/><rect x="910" y="189" width="105" height="42" rx="7" fill="#344454"/></g>
+  <g fill="#76b9b0"><rect x="390" y="259" width="105" height="42" rx="7"/><rect x="520" y="259" width="105" height="42" rx="7"/><rect x="650" y="259" width="105" height="42" rx="7"/><rect x="780" y="259" width="105" height="42" rx="7"/><rect x="910" y="259" width="105" height="42" rx="7" fill="#344454"/></g>
+  <g fill="#344454"><rect x="520" y="329" width="105" height="42" rx="7"/><rect x="650" y="329" width="105" height="42" rx="7"/><rect x="780" y="329" width="105" height="42" rx="7"/><rect x="910" y="329" width="105" height="42" rx="7"/></g>
+  <rect x="390" y="329" width="105" height="42" rx="7" fill="#d9b872"/>
+  <g fill="#182330" font-size="16" text-anchor="middle"><text x="442" y="146">token</text><text x="572" y="146">token</text><text x="702" y="146">token</text><text x="832" y="146">token</text><text x="962" y="146">token</text><text x="442" y="216">token</text><text x="572" y="216">token</text><text x="442" y="286">token</text><text x="572" y="286">token</text><text x="702" y="286">token</text><text x="832" y="286">token</text><text x="442" y="356">token</text></g>
+  <rect x="282" y="414" width="26" height="18" rx="3" fill="#d9b872"/><text x="322" y="429" fill="#c7d2de" font-size="16">active work</text><rect x="468" y="414" width="26" height="18" rx="3" fill="#344454"/><text x="508" y="429" fill="#c7d2de" font-size="16">finished slot stays idle</text>
+  </g>
+</svg>

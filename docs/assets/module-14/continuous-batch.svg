@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" role="img" aria-labelledby="title desc">
+  <title id="title">Continuous batching schedule</title><desc id="desc">A and B start, C enters at iteration 2, B leaves, D enters at iteration 4, and finished requests free capacity for later work.</desc>
+  <rect width="1200" height="500" rx="20" fill="#182330"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,sans-serif"><text x="58" y="50" fill="#f4f0e8" font-size="26" font-weight="700">Continuous batching: revise the active set every iteration</text>
+  <g fill="#c7d2de" font-size="16"><text x="272" y="91">1</text><text x="402" y="91">2</text><text x="532" y="91">3</text><text x="662" y="91">4</text><text x="792" y="91">5</text><text x="922" y="91">6</text></g>
+  <g fill="#c7d2de" font-size="18" font-weight="700"><text x="98" y="146">A</text><text x="98" y="216">B</text><text x="98" y="286">C</text><text x="98" y="356">D</text></g>
+  <g stroke="#526579"><path d="M220 105V390"/><path d="M350 105V390"/><path d="M480 105V390"/><path d="M610 105V390"/><path d="M740 105V390"/><path d="M870 105V390"/><path d="M1000 105V390"/></g>
+  <g fill="#76b9b0"><rect x="235" y="121" width="90" height="43" rx="7"/><rect x="365" y="121" width="90" height="43" rx="7"/><rect x="495" y="121" width="90" height="43" rx="7"/><rect x="625" y="121" width="90" height="43" rx="7"/><rect x="755" y="121" width="90" height="43" rx="7"/><rect x="885" y="121" width="90" height="43" rx="7"/></g>
+  <g fill="#d9b872"><rect x="235" y="191" width="90" height="43" rx="7"/><rect x="365" y="191" width="90" height="43" rx="7"/></g>
+  <g fill="#ba8f66"><rect x="365" y="261" width="90" height="43" rx="7"/><rect x="495" y="261" width="90" height="43" rx="7"/><rect x="625" y="261" width="90" height="43" rx="7"/></g>
+  <g fill="#8a9db1"><rect x="625" y="331" width="90" height="43" rx="7"/><rect x="755" y="331" width="90" height="43" rx="7"/></g>
+  <g fill="#182330" font-size="15" text-anchor="middle"><text x="280" y="148">token</text><text x="410" y="148">token</text><text x="540" y="148">token</text><text x="670" y="148">token</text><text x="800" y="148">token</text><text x="930" y="148">token</text><text x="280" y="218">token</text><text x="410" y="218">token</text><text x="410" y="288">token</text><text x="540" y="288">token</text><text x="670" y="288">token</text><text x="670" y="358">token</text><text x="800" y="358">token</text></g>
+  <g fill="#c7d2de" font-size="16"><text x="235" y="430">B leaves after 2</text><text x="625" y="456">D enters when capacity opens</text></g>
+  </g>
+</svg>
