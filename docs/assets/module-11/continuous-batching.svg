@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1040 330" role="img" aria-labelledby="title desc">
+  <title id="title">Continuous batching trade-off</title>
+  <desc id="desc">A scheduler combines one-token decode rows from multiple requests, improving utilization while increasing cache and latency considerations.</desc>
+  <rect width="1040" height="330" fill="#18232d"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d8b57a"/></marker></defs>
+  <text x="45" y="44" fill="#f3efe6" font-family="sans-serif" font-size="23" font-weight="700">Batch ready decode rows, keep caches separate</text>
+  <g font-family="sans-serif">
+    <text x="60" y="93" fill="#d8b57a" font-size="16" font-weight="700">Ready requests</text>
+    <rect x="60" y="115" width="155" height="52" rx="8" fill="#514b54" stroke="#d8b57a"/><text x="91" y="146" fill="#f3efe6" font-size="14">User A: 1 row</text><rect x="60" y="180" width="155" height="52" rx="8" fill="#514b54" stroke="#d8b57a"/><text x="91" y="211" fill="#f3efe6" font-size="14">User B: 1 row</text><rect x="60" y="245" width="155" height="52" rx="8" fill="#514b54" stroke="#d8b57a"/><text x="91" y="276" fill="#f3efe6" font-size="14">User C: 1 row</text>
+    <path d="M215 141h90M215 206h90M215 271h90" stroke="#d8b57a" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="305" y="122" width="180" height="174" rx="10" fill="#2b3c48" stroke="#76a9a4"/><text x="340" y="158" fill="#d8b57a" font-size="16" font-weight="700">Scheduler</text><text x="340" y="190" fill="#b8c4c7" font-size="14">select rows</text><text x="340" y="216" fill="#b8c4c7" font-size="14">respect token budget</text><text x="340" y="242" fill="#b8c4c7" font-size="14">protect cache space</text><text x="340" y="268" fill="#d8b57a" font-size="13">balance TTFT / ITL</text>
+    <path d="M485 209h80" stroke="#d8b57a" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="565" y="143" width="205" height="132" rx="10" fill="#76a9a4"/><text x="608" y="177" fill="#18232d" font-size="16" font-weight="700">One batched GEMM</text><text x="623" y="209" fill="#18232d" font-size="14">[3, 4096] × W</text><text x="620" y="236" fill="#18232d" font-size="14">more rows / weight read</text><text x="625" y="261" fill="#18232d" font-size="13">higher aggregate throughput</text>
+    <path d="M770 209h45M815 209V121h25M815 209h25M815 209v88h25" fill="none" stroke="#d8b57a" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="840" y="99" width="145" height="44" rx="8" fill="#514b54" stroke="#d8b57a"/><text x="872" y="126" fill="#f3efe6" font-size="14">KV cache A</text><rect x="840" y="187" width="145" height="44" rx="8" fill="#514b54" stroke="#d8b57a"/><text x="872" y="214" fill="#f3efe6" font-size="14">KV cache B</text><rect x="840" y="275" width="145" height="44" rx="8" fill="#514b54" stroke="#d8b57a"/><text x="872" y="302" fill="#f3efe6" font-size="14">KV cache C</text>
+  </g>
+</svg>
