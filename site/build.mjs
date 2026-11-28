@@ -91,8 +91,8 @@ function layout(title, route, content) {
 <body>
   <a class="skip" href="#main">Skip to content</a>
   <header class="top"><div class="top-inner">
-    <a class="brand" href="${base}./"><span class="mark" aria-hidden="true">∷</span>${brand}</a>
-    <nav aria-label="Main"><a href="${base}./#modules">Chapters</a><a href="${repo}">GitHub</a></nav>
+    <a class="brand" href="${base}./">${brand}<span>with vLLM</span></a>
+    <nav aria-label="Main"><a href="${base}./#modules">Chapters</a><a href="${base}./#notebooks">Notebooks</a><a href="${repo}">GitHub</a></nav>
   </div></header>
   <main id="main">${content}</main>
   <footer class="footer"><span>${brand} with vLLM</span><a href="${repo}">Source repository</a></footer>
@@ -118,11 +118,18 @@ function renderOutput(output) {
 
 await rm(dist, { recursive: true, force: true });
 await mkdir(dist, { recursive: true });
+await mkdir(new URL('static/fonts/', dist), { recursive: true });
 await Promise.all([
   cp(new URL('docs/assets/', root), new URL('docs/assets/', dist), { recursive: true }),
   cp(new URL('notebooks/', root), new URL('notebooks/', dist), { recursive: true, filter: (source) => !source.split('/').pop().startsWith('.') }),
   cp(new URL('./static/', import.meta.url), new URL('static/', dist), { recursive: true }),
   cp(new URL('./node_modules/katex/dist/fonts/', import.meta.url), new URL('static/katex/fonts/', dist), { recursive: true }),
+  ...['geist', 'geist-mono'].flatMap((family) => [
+    cp(new URL(`./node_modules/@fontsource-variable/${family}/files/${family}-latin-wght-normal.woff2`, import.meta.url),
+      new URL(`static/fonts/${family}.woff2`, dist)),
+    cp(new URL(`./node_modules/@fontsource-variable/${family}/LICENSE`, import.meta.url),
+      new URL(`static/fonts/${family}-LICENSE`, dist)),
+  ]),
 ]);
 await Promise.all([
   write('static/katex/katex.min.css', await read('site/node_modules/katex/dist/katex.min.css')),
@@ -147,18 +154,15 @@ for (const chapter of chapters) {
 
 for (const [index, chapter] of chapters.entries()) {
   const base = prefix(chapter.route);
-  const contents = chapter.headings.filter(({ level }) => level === 2 || level === 3);
   const nav = [[chapters[index - 1], 'Previous chapter'], [chapters[index + 1], 'Next chapter']];
   const page = `<div class="reader">
     <aside class="sidebar"><details open><summary>Chapters</summary><nav aria-label="Chapters">${chapters.map((item) => moduleLink(item, base, chapter.slug)).join('')}</nav></details></aside>
-    <div class="reading"><div class="breadcrumb"><a href="${base}./#modules">Chapters</a><span>/</span><span>Module ${chapter.number}</span></div>
-    ${chapter.notebook ? `<div class="actions"><a href="${base}${routes.get(`notebooks/${chapter.notebook}`)}">Open notebook</a><a href="${base}notebooks/${chapter.notebook}" download>Download .ipynb</a></div>` : ''}
+    <div class="reading"><header class="reading-bar"><div class="breadcrumb"><a href="${base}./#modules">Chapters</a><span aria-hidden="true">/</span><span>Module ${chapter.number}</span></div>
+    ${chapter.notebook ? `<div class="actions"><a class="primary" href="${base}${routes.get(`notebooks/${chapter.notebook}`)}">Open notebook</a><a href="${base}notebooks/${chapter.notebook}" download>Download .ipynb</a></div>` : ''}</header>
     <article class="prose">${chapter.html}</article>
     <nav class="pagination" aria-label="Adjacent chapters">${nav.map(([item, label]) => item
       ? `<a href="${base}${item.route}"><small>${label}</small>${escapeHtml(item.title)}</a>`
       : '<span></span>').join('')}</nav></div>
-    <aside class="toc"><details open><summary>On this page</summary><nav aria-label="On this page">${contents.map(({ id, title, level }) =>
-      `<a class="level-${level}" href="#${id}">${escapeHtml(title)}</a>`).join('')}</nav></details></aside>
   </div>`;
   await write(`${chapter.route}index.html`, layout(`${chapter.title} | ${brand}`, chapter.route, page));
 }
@@ -189,35 +193,38 @@ for (const name of [...notebooks].sort()) {
     return `<pre><code>${escapeHtml(source)}</code></pre>`;
   }).join('');
   labs.push({ title, route, chapter });
+  const startsWithHeading = notebook.cells[0]?.cell_type === 'markdown'
+    && /^#\s+\S/m.test(sourceText(notebook.cells[0].source).trimStart().split('\n')[0]);
   await write(`${route}index.html`, layout(`Notebook · ${title} | ${brand}`, route,
-    `<div class="lab"><div class="breadcrumb"><a href="${base}./#notebooks">Notebooks</a><span>/</span><span>${escapeHtml(title)}</span></div>
-    <div class="actions">${chapter ? `<a href="${base}${chapter.route}">Read chapter</a>` : ''}<a href="${base}${file}" download>Download .ipynb</a></div>
-    <article class="prose"><header class="lab-title"><p class="eyebrow">Notebook preview</p><h1>${escapeHtml(title)}</h1></header>${cells}</article></div>`));
+    `<div class="lab"><header class="reading-bar"><div class="breadcrumb"><a href="${base}./#notebooks">Notebooks</a><span aria-hidden="true">/</span><span>${chapter ? `Module ${chapter.number}` : 'Notebook preview'}</span></div>
+    <div class="actions">${chapter ? `<a href="${base}${chapter.route}">Read chapter</a>` : ''}<a class="primary" href="${base}${file}" download>Download .ipynb</a></div></header>
+    <article class="prose">${startsWithHeading ? '' : `<h1>${escapeHtml(title)}</h1>`}${cells}</article></div>`));
 }
 
 const firstChapter = chapters[0];
-const cover = `<div class="cover" aria-hidden="true">
-  <span class="cover-label">LLM INFERENCE PIPELINE</span>
-  <div class="pipeline"><div><span>Prompt</span><i></i><i></i><i></i><i></i></div>
-  <div><span>Prefill</span><i></i><i></i><i></i><i></i></div>
-  <div><span>Decode</span><i></i><i></i><i></i><i></i></div></div>
-</div>`;
-const cards = chapters.map((chapter) => `<li class="module-card" data-module data-search="${escapeHtml(`${chapter.number} ${chapter.title} ${chapter.headings.map(({ title }) => title).join(' ')}`)}">
-  <span class="module-number">Module ${chapter.number}</span>
-  <h3><a href="${chapter.route}">${escapeHtml(chapter.title)}</a></h3>
-  ${chapter.notebook ? `<a class="lab-link" href="${routes.get(`notebooks/${chapter.notebook}`)}">Notebook</a>` : ''}
+const startingPoints = [
+  [firstChapter, 'GPU fundamentals'],
+  [chapters.find(({ slug }) => /-llm-inference-lifecycle$/.test(slug)), 'How inference works'],
+  [chapters.find(({ slug }) => /-kv-cache$/.test(slug)), 'KV cache and memory'],
+].filter(([chapter]) => chapter);
+const cards = chapters.map((chapter) => `<li class="module-card" data-module data-search="${escapeHtml(`Module ${chapter.number} ${chapter.title} ${chapter.headings.map(({ title }) => title).join(' ')}`)}">
+  <a class="card-chapter" href="${chapter.route}"><span class="module-number">Module ${chapter.number}</span>
+  <h3>${escapeHtml(chapter.title)}</h3></a>
+  ${chapter.notebook ? `<a class="lab-link" href="${routes.get(`notebooks/${chapter.notebook}`)}" aria-label="Notebook for ${escapeHtml(chapter.title)}">Open notebook</a>` : ''}
 </li>`).join('');
 await write('index.html', layout(`${brand} with vLLM`, '', `<div class="home">
-  <section class="hero"><div><p class="eyebrow">GPU systems · LLM serving · vLLM</p>
-    <h1>Inference Engineering <em>with vLLM</em></h1>
+  <section class="hero"><div>
+    <h1>Inference Engineering <span>with vLLM</span></h1>
     <p class="lead">Follow an LLM request from GPU fundamentals through the transformer forward pass, prefill, decode, and KV cache. Practice the concepts in companion notebooks.</p>
     <div class="hero-actions">${firstChapter ? `<a class="primary" href="${firstChapter.route}">Start reading</a>` : ''}<a class="secondary" href="#modules">Browse chapters</a></div>
-  </div>${cover}</section>
-  <section id="modules" class="library"><div class="section-top"><div><p class="eyebrow">The handbook</p><h2>Chapters</h2></div>
-    <label class="search" hidden><span>Search chapters</span><input type="search" placeholder="Search chapters" autocomplete="off"></label></div>
+  </div><nav class="starting-points" aria-label="Starting points"><h2>Choose a starting point</h2>
+    ${startingPoints.map(([chapter, label]) => `<a href="${chapter.route}"><span>Module ${chapter.number}</span><strong>${label}</strong></a>`).join('')}
+  </nav></section>
+  <section id="modules" class="library"><div class="section-top"><h2>Chapters</h2>
+    <label class="search" hidden><span class="visually-hidden">Search chapters</span><input type="search" placeholder="Search chapters" autocomplete="off" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label></div>
     <p class="search-empty" hidden role="status">No chapters match your search.</p><ol class="module-grid">${cards}</ol>
   </section>
-  <section id="notebooks" class="library"><div class="section-top"><div><p class="eyebrow">Hands-on practice</p><h2>Notebooks</h2></div></div>
+  <section id="notebooks" class="library"><div class="section-top"><h2>Notebooks</h2></div>
     <ul class="lab-list">${labs.map(({ title, route }) => `<li><a href="${route}">${escapeHtml(title)}</a></li>`).join('')}</ul>
   </section>
 </div>`));
