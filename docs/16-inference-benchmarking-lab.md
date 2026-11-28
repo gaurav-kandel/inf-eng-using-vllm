@@ -118,6 +118,21 @@ For N generated tokens and batch size B:
 
 The benchmark reports mean and P95 ITL for each run, then uses medians across trials for comparison. Three trials are enough to inspect the lab; they are not enough for production P95 or P99 claims.
 
+The notebook keeps both levels of evidence: `raw` contains one row per trial, while `summary` groups by prompt length and batch size. That makes it possible to inspect variation before looking only at the median.
+
+~~~python
+summary = raw.groupby(["prompt_tokens", "batch"], as_index=False).agg(
+    median_ttft_ms=("ttft_ms", "median"),
+    median_tpot_ms=("tpot_ms", "median"),
+    median_output_tok_s=("aggregate_output_tok_s", "median"),
+    median_peak_allocated_mib=("peak_allocated_mib", "median"),
+)
+
+focus = raw[(raw.prompt_tokens == 128) & (raw.batch == 1)]
+print("TTFT samples:", focus.ttft_ms.round(2).tolist())
+print("Median TTFT:", round(focus.ttft_ms.median(), 2), "ms")
+~~~
+
 ## 5. Run the three investigations
 
 ### A. Longer prefill
@@ -164,6 +179,8 @@ The notebook produces:
 - peak allocated memory by prompt length and batch size.
 
 Each point is a median across complete generation trials. A larger batch can improve aggregate throughput while increasing per-request TPOT. That is a scheduling trade-off, not automatically a regression.
+
+The memory cell also reports device free memory, PyTorch allocated memory, and PyTorch reserved memory. The export cell writes `module16_raw.csv` and `module16_summary.csv` in the notebook's current working directory. These files contain measurements from your run; they are not precomputed course outputs.
 
 ## 7. Limitations
 
