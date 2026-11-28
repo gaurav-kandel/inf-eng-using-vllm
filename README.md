@@ -1,8 +1,8 @@
-# Training Models Primer
+# Inference Engineering with vLLM
 
-A visual, module-by-module handbook for deep-learning training engineering, GPU systems, and LLM inference.
+A visual, module-by-module handbook for LLM inference engineering, GPU systems, and serving with vLLM in mind.
 
-Each chapter combines fundamentals, worked calculations, visual diagrams, and practical notebook experiments. The material is designed to build from GPU workload shape and hardware architecture toward memory behavior, matrix multiplication, and inference-engine design.
+Each chapter combines fundamentals, worked calculations, visual diagrams, and practical notebook experiments. The material builds from GPU workload shape and hardware architecture toward memory behavior, Transformer execution, KV-cache management, batching, scheduling, and the design choices behind high-throughput vLLM serving.
 
 ## Repository layout
 
@@ -22,6 +22,13 @@ The module number and topic slug are kept consistent across the chapter, asset d
 | 02 | GPU architecture: SMs, CUDA cores, Tensor Cores, and warps |
 | 03 | GPU memory hierarchy, bandwidth, and KV-cache sizing |
 | 04 | Matrix multiplication, GEMM, and tiling |
+| 05 | CUDA execution model: threads, blocks, and warps |
+| 06 | GPU bottlenecks and the Roofline model |
+| 07 | Choosing GPUs for inference workloads |
+| 08 | GPU benchmarking methodology |
+| 09 | The LLM inference lifecycle |
+| 10 | Transformer forward-pass shapes and FLOPs |
+| 11 | Prefill, decode, continuous batching, and scheduling |
 
 ## Using the material
 
@@ -43,7 +50,7 @@ The chapters emphasize:
 - execution structure: threads, warps, blocks, and SMs;
 - data movement: registers, shared memory, caches, VRAM, and host memory;
 - GEMM arithmetic, tiling, and Tensor Core compatibility; and
-- the connection between these fundamentals and LLM prefill, decoding, batching, and KV caching.
+- the connection between these fundamentals and vLLM concerns such as prefill, decoding, batching, scheduling, and KV caching.
 
 ## Contributing a module
 
