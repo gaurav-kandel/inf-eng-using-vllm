@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 360" role="img" aria-labelledby="title desc">
+  <title id="title">KV cache avoids prefix recomputation</title>
+  <desc id="desc">Without a cache the prefix is recomputed at every decode step; with a cache the prefix keys and values are reused and one new entry is appended.</desc>
+  <rect width="1100" height="360" fill="#18232d"/>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#d8b57a"/></marker></defs>
+  <text x="48" y="44" fill="#f3efe6" font-family="sans-serif" font-size="24" font-weight="700">Reuse the prefix instead of recomputing it</text>
+  <g font-family="sans-serif">
+    <rect x="48" y="78" width="480" height="230" rx="12" fill="#2b3c48" stroke="#9a7e86"/>
+    <text x="78" y="116" fill="#d8b57a" font-size="18" font-weight="700">Without KV cache</text>
+    <text x="78" y="145" fill="#b8c4c7" font-size="14">Every step projects the full growing prefix again.</text>
+    <g fill="#514b54" stroke="#9a7e86"><rect x="78" y="174" width="78" height="42" rx="6"/><rect x="164" y="174" width="78" height="42" rx="6"/><rect x="250" y="174" width="78" height="42" rx="6"/><rect x="336" y="174" width="78" height="42" rx="6"/></g>
+    <g fill="#f3efe6" font-size="13" text-anchor="middle"><text x="117" y="200">The</text><text x="203" y="200">red</text><text x="289" y="200">shoes</text><text x="375" y="200">are</text></g>
+    <path d="M414 195h66" stroke="#d8b57a" stroke-width="2" marker-end="url(#arrow)"/>
+    <text x="78" y="254" fill="#f3efe6" font-size="14">Step 2: repeat old Q/K/V work + new token</text>
+    <text x="78" y="282" fill="#c99a8a" font-size="14">Repeated projection and attention setup</text>
+
+    <rect x="572" y="78" width="480" height="230" rx="12" fill="#2b3c48" stroke="#76a9a4"/>
+    <text x="602" y="116" fill="#d8b57a" font-size="18" font-weight="700">With KV cache</text>
+    <text x="602" y="145" fill="#b8c4c7" font-size="14">Read historical K/V; project only the new token.</text>
+    <g fill="#514b54" stroke="#76a9a4"><rect x="602" y="174" width="78" height="42" rx="6"/><rect x="688" y="174" width="78" height="42" rx="6"/><rect x="774" y="174" width="78" height="42" rx="6"/><rect x="860" y="174" width="78" height="42" rx="6"/></g>
+    <g fill="#f3efe6" font-size="13" text-anchor="middle"><text x="641" y="200">K/V 1</text><text x="727" y="200">K/V 2</text><text x="813" y="200">K/V 3</text><text x="899" y="200">K/V 4</text></g>
+    <path d="M938 195h42" stroke="#d8b57a" stroke-width="2" marker-end="url(#arrow)"/>
+    <rect x="980" y="174" width="48" height="42" rx="6" fill="#d8b57a"/><text x="1004" y="200" text-anchor="middle" fill="#18232d" font-size="12">new</text>
+    <text x="602" y="254" fill="#f3efe6" font-size="14">Step 2: new Q/K/V + cached historical K/V</text>
+    <text x="602" y="282" fill="#9bb9b2" font-size="14">Less recomputation; historical cache reads remain</text>
+  </g>
+</svg>

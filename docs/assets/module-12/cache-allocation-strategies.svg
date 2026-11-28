@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1110 380" role="img" aria-labelledby="title desc">
+  <title id="title">Dynamic, static, and paged KV-cache allocation</title>
+  <desc id="desc">Dynamic cache grows allocations, static cache reserves maximum capacity, and paged cache assigns fixed-size blocks as needed.</desc>
+  <rect width="1110" height="380" fill="#18232d"/>
+  <text x="48" y="44" fill="#f3efe6" font-family="sans-serif" font-size="24" font-weight="700">Three ways to map logical cache growth to memory</text>
+  <g font-family="sans-serif">
+    <rect x="45" y="78" width="320" height="245" rx="12" fill="#2b3c48" stroke="#76a9a4"/><text x="75" y="115" fill="#d8b57a" font-size="18" font-weight="700">Dynamic</text><text x="75" y="143" fill="#b8c4c7" font-size="14">Grow storage with the sequence</text>
+    <g fill="#76a9a4"><rect x="75" y="172" width="48" height="42"/><rect x="130" y="172" width="48" height="42"/><rect x="185" y="172" width="48" height="42"/><rect x="240" y="172" width="48" height="42"/></g><rect x="295" y="172" width="42" height="42" fill="none" stroke="#82949a" stroke-dasharray="5 4"/><text x="75" y="250" fill="#f3efe6" font-size="14">+ uses current length</text><text x="75" y="278" fill="#c99a8a" font-size="14">− growth may allocate/copy</text>
+
+    <rect x="395" y="78" width="320" height="245" rx="12" fill="#2b3c48" stroke="#9a7e86"/><text x="425" y="115" fill="#d8b57a" font-size="18" font-weight="700">Static</text><text x="425" y="143" fill="#b8c4c7" font-size="14">Reserve the maximum shape</text>
+    <g><rect x="425" y="172" width="48" height="42" fill="#76a9a4"/><rect x="480" y="172" width="48" height="42" fill="#76a9a4"/><rect x="535" y="172" width="48" height="42" fill="#514b54"/><rect x="590" y="172" width="48" height="42" fill="#514b54"/><rect x="645" y="172" width="42" height="42" fill="#514b54"/></g><text x="425" y="250" fill="#f3efe6" font-size="14">+ stable shape and addresses</text><text x="425" y="278" fill="#c99a8a" font-size="14">− unused reserved positions</text>
+
+    <rect x="745" y="78" width="320" height="245" rx="12" fill="#514b54" stroke="#d8b57a"/><text x="775" y="115" fill="#d8b57a" font-size="18" font-weight="700">Paged</text><text x="775" y="143" fill="#b8c4c7" font-size="14">Assign fixed-size physical blocks</text>
+    <g><rect x="775" y="172" width="62" height="42" fill="#76a9a4"/><rect x="844" y="172" width="62" height="42" fill="#d8b57a"/><rect x="913" y="172" width="62" height="42" fill="#76a9a4"/><rect x="982" y="172" width="55" height="42" fill="#2b3c48" stroke="#82949a"/></g><text x="806" y="199" text-anchor="middle" fill="#18232d" font-size="12">A0</text><text x="875" y="199" text-anchor="middle" fill="#18232d" font-size="12">B0</text><text x="944" y="199" text-anchor="middle" fill="#18232d" font-size="12">A1</text><text x="1009" y="199" text-anchor="middle" fill="#b8c4c7" font-size="12">free</text><text x="775" y="250" fill="#f3efe6" font-size="14">+ flexible block assignment</text><text x="775" y="278" fill="#c99a8a" font-size="14">− final block + metadata waste</text>
+    <text x="48" y="355" fill="#9bb9b2" font-size="14">Logical cache bytes can be identical while allocator reservation and fragmentation differ.</text>
+  </g>
+</svg>
