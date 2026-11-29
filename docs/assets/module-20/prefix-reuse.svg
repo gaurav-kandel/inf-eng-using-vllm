@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350">
+<rect width="900" height="350" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4}.muted{fill:#aebbc3}.title{font-size:26px;font-weight:700}.label{font-size:18px}.small{font-size:15px}.box{fill:#344653;stroke:#6e9f9a;stroke-width:2}.reuse{fill:#6e9f9a;stroke:#6e9f9a;stroke-width:2}</style>
+<text x="42" y="48" class="title">Automatic prefix reuse</text><text x="42" y="78" class="muted label">A later request can share complete computed blocks</text>
+<text x="60" y="125" class="label">Request A computes</text><rect x="60" y="145" width="160" height="62" rx="8" class="reuse"/><rect x="240" y="145" width="160" height="62" rx="8" class="reuse"/><text x="91" y="172" class="label">block 0</text><text x="271" y="172" class="label">block 1</text><text x="83" y="193" class="small">P Q R S</text><text x="263" y="193" class="small">T U V W</text>
+<path d="M425 176 H560" stroke="#c59d5f" stroke-width="3"/><text x="445" y="158" class="small">same signatures</text>
+<text x="600" y="125" class="label">Request B reuses</text><rect x="600" y="145" width="160" height="62" rx="8" class="box"/><rect x="780" y="145" width="80" height="62" rx="8" class="box"/><text x="644" y="172" class="label">block 0</text><text x="820" y="172" class="label">1</text><text x="632" y="193" class="small">no recompute</text>
+<text x="60" y="280" class="muted small">Prefix identity includes the preceding context because causal K/V depends on the prefix.</text>
+</svg>
