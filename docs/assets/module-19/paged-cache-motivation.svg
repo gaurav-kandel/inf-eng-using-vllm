@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430">
+<rect width="960" height="430" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4} .muted{fill:#aebbc3} .label{font-size:18px} .small{font-size:15px} .title{font-size:27px;font-weight:700} .unused{fill:#53616a} .used{fill:#6e9f9a} .accent{fill:#c59d5f}</style>
+<text x="42" y="48" class="title">Why fixed-size pages reduce reservation waste</text>
+<text x="42" y="80" class="muted label">Three requests, maximum length 4,096 tokens</text>
+<text x="70" y="137" class="label">Naive reservation</text><text x="70" y="163" class="muted small">3 × 4,096 = 12,288 slots</text>
+<rect x="70" y="188" width="235" height="28" rx="4" class="used"/><rect x="305" y="188" width="500" height="28" rx="4" class="unused"/><text x="70" y="246" class="small">A: 10 used</text>
+<rect x="70" y="267" width="235" height="28" rx="4" class="used"/><rect x="305" y="267" width="500" height="28" rx="4" class="unused"/><text x="70" y="325" class="small">B: 100 used</text>
+<rect x="70" y="346" width="235" height="28" rx="4" class="used"/><rect x="305" y="346" width="500" height="28" rx="4" class="unused"/><text x="70" y="404" class="small">C: 2,000 used</text>
+<line x1="480" y1="125" x2="480" y2="378" stroke="#c59d5f" stroke-width="2" stroke-dasharray="6 6"/>
+<text x="560" y="137" class="label">Paged pool</text><text x="560" y="163" class="muted small">allocate on demand</text>
+<g transform="translate(560 188)"><rect width="28" height="28" class="used"/><rect x="34" width="28" height="28" class="used"/><rect x="68" width="28" height="28" class="accent"/><text x="0" y="58" class="small">A: 3 blocks</text></g>
+<g transform="translate(560 267)"><rect width="28" height="28" class="used"/><rect x="34" width="28" height="28" class="used"/><rect x="68" width="28" height="28" class="used"/><text x="0" y="58" class="small">B: demand-sized</text></g>
+<g transform="translate(560 346)"><rect width="28" height="28" class="used"/><rect x="34" width="28" height="28" class="used"/><rect x="68" width="28" height="28" class="used"/><text x="0" y="58" class="small">C: demand-sized</text></g>
+</svg>
