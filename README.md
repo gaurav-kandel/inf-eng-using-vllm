@@ -42,6 +42,22 @@ python -m pip install torch numpy pandas matplotlib
 
 Some experiments are specifically designed for an NVIDIA T4 and will skip or require CUDA when the relevant device is unavailable. Benchmark numbers are environment-dependent; use the notebooks to measure your own hardware.
 
+## Batash: the tiny vLLM learning engine
+
+The ideas from modules 18–20 are also packaged as a small CPU-only simulator
+under [`batash/`](batash/). Batash combines the schedule → execute → update
+loop, paged logical-to-physical KV blocks, prefix reuse, eviction, and
+preemption without requiring a model, GPU, or PyTorch.
+
+Run the demo from the repository root:
+
+```bash
+python -m batash
+```
+
+See [`batash/README.md`](batash/README.md) for the learning map and extension
+points for future modules.
+
 ## Learning approach
 
 The chapters emphasize:
