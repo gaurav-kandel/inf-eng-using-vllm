@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380">
+<rect width="900" height="380" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4}.muted{fill:#aebbc3}.title{font-size:26px;font-weight:700}.label{font-size:18px}.small{font-size:15px}.box{fill:#344653;stroke:#6e9f9a;stroke-width:2}.a{fill:#6e9f9a}.b{fill:#c59d5f}.c{fill:#7d8fa3}</style>
+<text x="42" y="48" class="title">Three independent scheduling limits</text><text x="42" y="78" class="muted label">A feasible plan must pass every gate</text>
+<rect x="70" y="135" width="190" height="90" rx="8" class="box"/><text x="112" y="170" class="label">Token budget</text><text x="108" y="198" class="small">work this round</text>
+<rect x="355" y="135" width="190" height="90" rx="8" class="box"/><text x="400" y="170" class="label">KV capacity</text><text x="392" y="198" class="small">state across rounds</text>
+<rect x="570" y="135" width="190" height="90" rx="8" class="box"/><text x="610" y="170" class="label">Sequence limit</text><text x="607" y="198" class="small">admitted requests</text>
+<path d="M260 180 H355 M545 180 H570" stroke="#c59d5f" stroke-width="3"/>
+<text x="70" y="290" class="label">n = min(pending, token budget, KV-supported work)</text><text x="70" y="320" class="muted small">A resettable compute budget and persistent cache capacity are different resources.</text>
+</svg>
