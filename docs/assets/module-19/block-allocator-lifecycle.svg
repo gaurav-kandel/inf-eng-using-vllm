@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="330" viewBox="0 0 960 330">
+<rect width="960" height="330" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4}.muted{fill:#aebbc3}.title{font-size:26px;font-weight:700}.label{font-size:17px}.small{font-size:14px}.box{fill:#344653;stroke:#6e9f9a;stroke-width:2}.accent{fill:#c59d5f}</style>
+<text x="42" y="48" class="title">Block lifecycle in a reusable physical pool</text>
+<rect x="50" y="120" width="125" height="78" rx="8" class="box"/><text x="75" y="153" class="label">free list</text><text x="68" y="178" class="small">[7, 2, 9, …]</text>
+<rect x="205" y="120" width="125" height="78" rx="8" class="box"/><text x="228" y="153" class="label">allocate</text><text x="218" y="178" class="small">append table</text>
+<rect x="360" y="120" width="125" height="78" rx="8" class="box"/><text x="389" y="153" class="label">in use</text><text x="374" y="178" class="small">write K/V</text>
+<rect x="515" y="120" width="135" height="78" rx="8" class="box"/><text x="548" y="153" class="label">release</text><text x="535" y="178" class="small">return blocks</text>
+<path d="M175 159 H205 M330 159 H360 M485 159 H515" stroke="#c59d5f" stroke-width="3"/><path d="M582 198 C582 270 112 270 112 198" fill="none" stroke="#c59d5f" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="50" y="280" class="muted small">Released blocks can be reused; prefix caching is a separate retention policy.</text>
+</svg>

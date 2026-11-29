@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350">
+<rect width="900" height="350" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4}.muted{fill:#aebbc3}.title{font-size:26px;font-weight:700}.label{font-size:19px}.small{font-size:15px}.step{fill:#344653;stroke:#6e9f9a;stroke-width:2}.answer{fill:#6e9f9a}.arrow{stroke:#c59d5f;stroke-width:3;fill:none}</style>
+<text x="42" y="48" class="title">Address lookup for token position 9</text><text x="42" y="78" class="muted label">block size S = 4 · block table = [7, 2, 9]</text>
+<rect x="55" y="135" width="155" height="90" rx="8" class="step"/><rect x="235" y="135" width="155" height="90" rx="8" class="step"/><rect x="415" y="135" width="155" height="90" rx="8" class="step"/><rect x="595" y="135" width="155" height="90" rx="8" class="answer"/>
+<text x="78" y="170" class="label">token t = 9</text><text x="78" y="198" class="small">input position</text><path d="M210 180 H235" class="arrow"/>
+<text x="258" y="170" class="label">9 // 4 = 2</text><text x="270" y="198" class="small">logical block</text><path d="M390 180 H415" class="arrow"/>
+<text x="438" y="170" class="label">9 % 4 = 1</text><text x="450" y="198" class="small">slot offset</text><path d="M570 180 H595" class="arrow"/>
+<text x="620" y="170" class="label">block 9</text><text x="620" y="198" class="small">offset 1</text>
+<text x="55" y="285" class="muted label">physical block = block_table[logical block] = block_table[2] = 9</text><text x="55" y="315" class="muted small">Toy flat slot: 9 × 4 + 1 = 37. Real kernels may use different strides.</text>
+</svg>

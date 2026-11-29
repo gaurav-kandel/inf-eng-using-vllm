@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="430" viewBox="0 0 960 430">
+<rect width="960" height="430" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4}.muted{fill:#aebbc3}.title{font-size:26px;font-weight:700}.label{font-size:18px}.small{font-size:15px}.box{fill:#344653;stroke:#6e9f9a;stroke-width:2}.out{fill:#6e9f9a}</style>
+<text x="42" y="48" class="title">Two storage paths, one logical attention result</text>
+<rect x="60" y="100" width="220" height="72" rx="8" class="box"/><text x="110" y="132" class="label">contiguous K/V</text><text x="104" y="157" class="small">token order 0 … 9</text>
+<rect x="60" y="270" width="220" height="72" rx="8" class="box"/><text x="110" y="302" class="label">paged K/V pool</text><text x="99" y="327" class="small">physical blocks 7, 2, 9</text>
+<path d="M280 136 H360" stroke="#c59d5f" stroke-width="3"/><path d="M280 306 H360" stroke="#c59d5f" stroke-width="3"/>
+<rect x="360" y="185" width="180" height="100" rx="8" class="box"/><text x="398" y="220" class="label">logical K/V</text><text x="395" y="248" class="small">same sequence</text><text x="382" y="270" class="small">after lookup/gather</text>
+<path d="M540 235 H580" stroke="#c59d5f" stroke-width="3"/>
+<rect x="580" y="185" width="180" height="100" rx="8" class="out"/><text x="615" y="220" class="label">attention O</text><text x="615" y="249" class="small">same result</text><text x="615" y="270" class="small">within tolerance</text>
+<text x="60" y="390" class="muted small">Gathering is educational; production kernels can read physical blocks directly.</text>
+</svg>
