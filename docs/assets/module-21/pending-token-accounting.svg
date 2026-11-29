@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350">
+<rect width="900" height="350" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4}.muted{fill:#aebbc3}.title{font-size:26px;font-weight:700}.label{font-size:18px}.small{font-size:15px}.box{fill:#344653;stroke:#6e9f9a;stroke-width:2}.accent{fill:#6e9f9a;stroke:#6e9f9a;stroke-width:2}</style>
+<text x="42" y="48" class="title">One request: known minus computed</text><text x="42" y="78" class="muted label">A five-token prompt, followed by generated tokens</text>
+<rect x="60" y="125" width="180" height="78" rx="8" class="box"/><text x="105" y="158" class="label">before prefill</text><text x="105" y="184" class="small">known 5 · computed 0</text>
+<path d="M240 164 H330" stroke="#c59d5f" stroke-width="3"/><rect x="330" y="125" width="180" height="78" rx="8" class="accent"/><text x="371" y="158" class="label">after prefill</text><text x="367" y="184" class="small">known 6 · computed 5</text>
+<path d="M510 164 H550" stroke="#c59d5f" stroke-width="3"/><rect x="550" y="125" width="160" height="78" rx="8" class="box"/><text x="580" y="158" class="label">after decode</text><text x="578" y="184" class="small">known 7 · computed 6</text>
+<text x="60" y="270" class="label">pending: 5 → 1 → 1</text><text x="60" y="300" class="muted small">The newly generated token becomes known before its next forward pass.</text>
+</svg>
