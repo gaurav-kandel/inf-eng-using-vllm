@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390">
+<rect width="900" height="390" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4}.muted{fill:#aebbc3}.title{font-size:26px;font-weight:700}.label{font-size:18px}.small{font-size:15px}.a{fill:#6e9f9a;stroke:#6e9f9a;stroke-width:2}.b{fill:#c59d5f;stroke:#c59d5f;stroke-width:2}.d{fill:#53616a;stroke:#aebbc3;stroke-width:2}.arrow{stroke:#c59d5f;stroke-width:3;fill:none}</style>
+<text x="42" y="48" class="title">Preemption when every block is active</text><text x="42" y="78" class="muted label">The scheduler releases one request’s references and retains its token history</text>
+<text x="60" y="125" class="label">Before</text><rect x="60" y="145" width="150" height="55" rx="7" class="a"/><rect x="230" y="145" width="150" height="55" rx="7" class="a"/><rect x="400" y="145" width="150" height="55" rx="7" class="b"/><text x="112" y="178" class="label">block 0 · A</text><text x="282" y="178" class="label">block 1 · A</text><text x="452" y="178" class="label">block 2 · B</text>
+<path d="M590 172 H610" class="arrow"/><text x="560" y="150" class="small">preempt B</text>
+<text x="625" y="125" class="label">After</text><rect x="625" y="145" width="130" height="55" rx="7" class="a"/><text x="645" y="178" class="small">A continues</text>
+<text x="60" y="265" class="label">B keeps</text><text x="60" y="292" class="small">token IDs and generation state</text><text x="60" y="319" class="label">B may lose</text><text x="60" y="346" class="small">GPU K/V state and pay recomputation on resume</text>
+</svg>

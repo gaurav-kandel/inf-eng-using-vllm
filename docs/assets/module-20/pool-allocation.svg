@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380">
+<rect width="900" height="380" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4}.muted{fill:#aebbc3}.title{font-size:26px;font-weight:700}.label{font-size:18px}.small{font-size:15px}.free{fill:#53616a;stroke:#aebbc3;stroke-width:2}.a{fill:#6e9f9a;stroke:#6e9f9a;stroke-width:2}.b{fill:#c59d5f;stroke:#c59d5f;stroke-width:2}</style>
+<text x="42" y="48" class="title">A six-block pool after two allocations</text><text x="42" y="78" class="muted label">Block size = 4 token positions</text>
+<text x="60" y="125" class="label">A: blocks 0, 1</text><text x="60" y="220" class="label">B: block 2</text>
+<rect x="60" y="145" width="110" height="45" rx="6" class="a"/><rect x="185" y="145" width="110" height="45" rx="6" class="a"/><text x="94" y="173" class="small">block 0 · A</text><text x="219" y="173" class="small">block 1 · A</text>
+<rect x="60" y="240" width="110" height="45" rx="6" class="b"/><text x="94" y="268" class="small">block 2 · B</text>
+<text x="330" y="125" class="label">Remaining pool</text><rect x="330" y="145" width="90" height="45" rx="6" class="free"/><rect x="435" y="145" width="90" height="45" rx="6" class="free"/><rect x="540" y="145" width="90" height="45" rx="6" class="free"/><text x="345" y="173" class="small">block 3</text><text x="450" y="173" class="small">block 4</text><text x="555" y="173" class="small">block 5</text><text x="330" y="240" class="muted small">Track ownership, reuse identity, and safe overwrite state.</text>
+</svg>
