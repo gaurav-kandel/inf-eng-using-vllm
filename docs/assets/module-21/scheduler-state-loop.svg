@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="350" viewBox="0 0 900 350">
+<rect width="900" height="350" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4}.muted{fill:#aebbc3}.title{font-size:26px;font-weight:700}.label{font-size:17px}.small{font-size:14px}.box{fill:#344653;stroke:#6e9f9a;stroke-width:2}</style>
+<text x="42" y="48" class="title">Continuous batching is a control loop</text>
+<rect x="55" y="130" width="160" height="70" rx="8" class="box"/><text x="91" y="160" class="label">admit requests</text><text x="91" y="183" class="small">waiting → running</text>
+<rect x="260" y="130" width="145" height="70" rx="8" class="box"/><text x="280" y="160" class="label">calculate pending</text><text x="290" y="183" class="small">known − computed</text>
+<rect x="435" y="130" width="110" height="70" rx="8" class="box"/><text x="455" y="160" class="label">schedule</text><text x="445" y="183" class="small">budget + KV</text>
+<rect x="560" y="130" width="130" height="70" rx="8" class="box"/><text x="575" y="160" class="label">execute/update</text><text x="580" y="183" class="small">release done</text>
+<path d="M215 165 H260 M405 165 H435 M545 165 H560" stroke="#c59d5f" stroke-width="3"/><path d="M625 200 C625 275 135 275 135 200" fill="none" stroke="#c59d5f" stroke-width="3" stroke-dasharray="8 6"/>
+<text x="55" y="315" class="muted small">The batch changes each iteration; the KV cache persists until its blocks are released.</text>
+</svg>
