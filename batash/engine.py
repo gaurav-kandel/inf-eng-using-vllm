@@ -1,38 +1,11 @@
-"""The tiny schedule → execute → update loop used by Batash."""
-
-from dataclasses import dataclass, field
+"""Batash engine with optional continuous batching."""
 
 from .cache import PagedKVCache
+from .continuous import ContinuousBatchScheduler
+from .request import Request
 
 
-@dataclass
-class Request:
-    """A model-free request state record."""
-
-    request_id: str
-    prompt_tokens: list[int]
-    max_output: int
-    computed: int = 0
-    generated: list[int] = field(default_factory=list)
-    preempted: bool = False
-
-    def __post_init__(self) -> None:
-        if not self.request_id:
-            raise ValueError("request_id must not be empty")
-        if self.max_output < 0:
-            raise ValueError("max_output must be non-negative")
-
-    @property
-    def all_tokens(self) -> list[int]:
-        return self.prompt_tokens + self.generated
-
-    @property
-    def total_known_tokens(self) -> int:
-        return len(self.all_tokens)
-
-    @property
-    def finished(self) -> bool:
-        return len(self.generated) >= self.max_output
+from dataclasses import dataclass
 
 
 @dataclass(frozen=True)
@@ -65,20 +38,41 @@ def schedule(requests: list[Request], token_budget: int) -> dict[str, int]:
 class BatashEngine:
     """A tiny CPU-only inference engine that mirrors the notebook control flow."""
 
-    def __init__(self, token_budget: int = 6, num_blocks: int = 8, block_size: int = 4):
+    def __init__(self, token_budget: int = 6, num_blocks: int = 8,
+                 block_size: int = 4, continuous_batching: bool = False,
+                 max_num_seqs: int = 3):
         if token_budget <= 0:
             raise ValueError("token_budget must be positive")
         self.token_budget = token_budget
+        self.continuous_batching = continuous_batching
         self.cache = PagedKVCache(num_blocks=num_blocks, block_size=block_size)
         self.requests: dict[str, Request] = {}
         self.iteration = 0
+        # The flag selects the scheduler policy without changing the public
+        # engine API. The default remains the simple Module 18 loop.
+        self.continuous_scheduler = (
+            ContinuousBatchScheduler(
+                token_budget=token_budget,
+                num_blocks=num_blocks,
+                block_size=block_size,
+                max_num_seqs=max_num_seqs,
+            )
+            if continuous_batching
+            else None
+        )
 
-    def add_request(self, request_id: str, prompt_tokens: list[int], max_output: int) -> Request:
-        request = Request(request_id, list(prompt_tokens), max_output)
+    def add_request(self, request_id: str, prompt_tokens: list[int], max_output: int,
+                    arrival: int = 0) -> Request:
+        request = Request(request_id, list(prompt_tokens), max_output, arrival=arrival)
         if request_id in self.requests:
             raise KeyError(f"request already exists: {request_id}")
-        # Admission creates the request's initial logical-to-physical table.
-        self.cache.acquire(request_id, request.prompt_tokens)
+        if self.continuous_scheduler is not None:
+            # Continuous mode owns admission; waiting requests do not consume
+            # scheduler capacity until their arrival is reached.
+            self.continuous_scheduler.add_request(request)
+        else:
+            # Basic mode admits immediately and creates the initial table.
+            self.cache.acquire(request_id, request.prompt_tokens)
         self.requests[request_id] = request
         return request
 
@@ -86,6 +80,15 @@ class BatashEngine:
         """Run one schedule → execute → update iteration."""
 
         self.iteration += 1
+        if self.continuous_scheduler is not None:
+            # Module 21 owns both scheduling and mock execution in this mode.
+            plan, _ = self.continuous_scheduler.step(self.iteration)
+            return StepResult(
+                self.iteration,
+                plan,
+                dict(self.continuous_scheduler.last_outputs),
+            )
+
         plan = schedule(list(self.requests.values()), self.token_budget)
         outputs: dict[str, int] = {}
         for request_id, count in plan.items():
@@ -111,7 +114,10 @@ class BatashEngine:
         results = []
         for _ in range(max_steps):
             result = self.step()
-            if not result.plan:
+            if not result.plan and (
+                self.continuous_scheduler is None
+                or all(request.finished for request in self.requests.values())
+            ):
                 break
             results.append(result)
             if all(request.finished for request in self.requests.values()):
@@ -139,7 +145,7 @@ class BatashEngine:
         request.preempted = False
 
     def state(self) -> dict[str, object]:
-        return {
+        state = {
             "iteration": self.iteration,
             "requests": {
                 request_id: {
@@ -152,3 +158,6 @@ class BatashEngine:
             },
             "cache": self.cache.snapshot(),
         }
+        if self.continuous_scheduler is not None:
+            state["scheduler"] = self.continuous_scheduler.snapshot()
+        return state

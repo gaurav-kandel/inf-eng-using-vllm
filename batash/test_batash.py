@@ -1,4 +1,4 @@
-from batash import BatashEngine, PagedKVCache
+from batash import BatashEngine, ContinuousBatchScheduler, PagedKVCache, Request
 from batash.cache import locate_token
 
 
@@ -33,3 +33,36 @@ def test_preemption_retains_history_and_resume_rebuilds():
     assert released
     engine.resume("A")
     assert engine.cache.lengths["A"] == 6
+
+
+def test_continuous_batching_admits_arrivals_and_releases_finished_requests():
+    scheduler = ContinuousBatchScheduler(token_budget=6, num_blocks=4, block_size=4)
+    scheduler.add_request(Request("A", [0] * 5, 1, arrival=1))
+    scheduler.add_request(Request("B", [0] * 3, 1, arrival=2))
+
+    plan, completed = scheduler.step(current_time=1)
+    assert plan == {"A": 5}
+    assert completed == ["A"]
+    assert scheduler.free_blocks == 4
+
+    plan, completed = scheduler.step(current_time=2)
+    assert plan == {"B": 3}
+    assert completed == ["B"]
+
+
+def test_engine_can_delegate_to_continuous_batching():
+    engine = BatashEngine(
+        token_budget=6,
+        num_blocks=4,
+        block_size=4,
+        continuous_batching=True,
+    )
+    engine.add_request("A", [1, 2, 3, 4, 5], max_output=1, arrival=1)
+    engine.add_request("B", [6, 7, 8], max_output=1, arrival=2)
+
+    first = engine.step()
+    second = engine.step()
+    assert first.plan == {"A": 5}
+    assert first.outputs == {"A": 5}
+    assert second.plan == {"B": 3}
+    assert second.outputs == {"B": 3}
