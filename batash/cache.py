@@ -180,6 +180,18 @@ class PagedKVCache:
 
         return list(self.block_tables[request_id])
 
+    def matching_prefix_length(self, tokens: list[int]) -> int:
+        """Return reusable complete-prefix positions for ``tokens``."""
+
+        matched = 0
+        for end in range(self.block_size, len(tokens) + 1, self.block_size):
+            # Later blocks depend on the preceding context, so stop at the
+            # first mismatch instead of searching for isolated local matches.
+            if tuple(tokens[:end]) not in self.signatures:
+                break
+            matched = end
+        return matched
+
     def snapshot(self) -> dict[str, object]:
         """Return compact state useful for demos and tests."""
 

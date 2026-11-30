@@ -11,6 +11,7 @@ class Request:
     prompt_tokens: list[int]
     max_output: int
     arrival: int = 0
+    priority: int = 0
     computed: int = 0
     generated: list[int] = field(default_factory=list)
     preempted: bool = False

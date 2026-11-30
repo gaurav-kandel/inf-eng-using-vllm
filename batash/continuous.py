@@ -19,13 +19,18 @@ class ContinuousBatchScheduler:
     """
 
     def __init__(self, token_budget: int = 6, num_blocks: int = 4,
-                 block_size: int = 4, max_num_seqs: int = 3):
+                 block_size: int = 4, max_num_seqs: int = 3,
+                 decode_first: bool = True, preemption_policy: str | None = None):
         if token_budget <= 0 or num_blocks <= 0 or block_size <= 0 or max_num_seqs <= 0:
             raise ValueError("scheduler limits must be positive")
         self.token_budget = token_budget
         self.num_blocks = num_blocks
         self.block_size = block_size
         self.max_num_seqs = max_num_seqs
+        self.decode_first = decode_first
+        if preemption_policy not in (None, "fcfs", "priority"):
+            raise ValueError("preemption_policy must be None, 'fcfs', or 'priority'")
+        self.preemption_policy = preemption_policy
         self.free_blocks = num_blocks
         self.waiting: list[Request] = []
         self.running: list[Request] = []
@@ -55,7 +60,14 @@ class ContinuousBatchScheduler:
         self.admit(current_time)
         budget = self.token_budget
         plan: dict[str, int] = {}
-        for request in self.running:
+        running = list(self.running)
+        if self.decode_first:
+            # Give one-position decode work a chance before a long prompt
+            # consumes the whole iteration budget.
+            running.sort(key=lambda r: not (r.computed >= r.prompt_len and r.pending > 0))
+        for request in running:
+            if request not in self.running:
+                continue
             if budget <= 0:
                 break
 
@@ -69,6 +81,15 @@ class ContinuousBatchScheduler:
 
             needed_blocks = ceil((request.computed + count) / self.block_size)
             additional_blocks = max(0, needed_blocks - request.blocks)
+            while (
+                additional_blocks > self.free_blocks
+                and self.preemption_policy is not None
+            ):
+                victim = self.choose_victim(exclude=request)
+                if victim is None:
+                    break
+                self.preempt(victim)
+                additional_blocks = max(0, needed_blocks - request.blocks)
             if additional_blocks > self.free_blocks:
                 # KV capacity, rather than token budget, is the bottleneck.
                 additional_blocks = self.free_blocks
@@ -86,6 +107,32 @@ class ContinuousBatchScheduler:
             budget -= count
         return plan
 
+    def choose_victim(self, exclude: Request | None = None) -> Request | None:
+        """Choose a running request to preempt under allocation pressure."""
+
+        candidates = [request for request in self.running if request is not exclude]
+        if not candidates:
+            return None
+        if self.preemption_policy == "priority":
+            # Lower priority loses; later arrivals lose ties.
+            return min(candidates, key=lambda r: (r.priority, -r.arrival))
+        # FCFS protects earlier arrivals and selects the latest one.
+        return max(candidates, key=lambda r: r.arrival)
+
+    def preempt(self, request: Request) -> None:
+        """Release blocks and return a request to waiting for recompute."""
+
+        if request not in self.running:
+            raise ValueError(f"request is not running: {request.request_id}")
+        self.running.remove(request)
+        self.free_blocks += request.blocks
+        request.blocks = 0
+        request.computed = 0
+        request.preempted = True
+        # Front insertion lets the interrupted request resume before later
+        # arrivals once capacity becomes available.
+        self.waiting.insert(0, request)
+
     def execute(self, plan: dict[str, int]) -> list[str]:
         """Apply a plan as a mock model runner and release finished requests."""
 
@@ -99,6 +146,7 @@ class ContinuousBatchScheduler:
                 # keeps the known-versus-computed transition inspectable.
                 request.generated.append(request.prompt_len + len(request.generated))
                 self.last_outputs[request.request_id] = request.generated[-1]
+            request.preempted = False
             if request.finished:
                 self.free_blocks += request.blocks
                 request.blocks = 0

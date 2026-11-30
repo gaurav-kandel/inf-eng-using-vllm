@@ -6,6 +6,13 @@ def test_logical_addressing():
     assert locate_token(9, 4, [7, 2, 9]) == (2, 9, 1)
 
 
+def test_matching_prefix_length_is_block_aligned():
+    cache = PagedKVCache(num_blocks=4, block_size=4)
+    cache.acquire("A", [1, 2, 3, 4, 5, 6, 7, 8])
+    cache.release("A")
+    assert cache.matching_prefix_length([1, 2, 3, 4, 5, 6, 9, 9]) == 4
+
+
 def test_prefix_reuse_and_release():
     cache = PagedKVCache(num_blocks=4, block_size=4)
     cache.acquire("A", [1, 2, 3, 4, 5])
@@ -66,3 +73,24 @@ def test_engine_can_delegate_to_continuous_batching():
     assert first.outputs == {"A": 5}
     assert second.plan == {"B": 3}
     assert second.outputs == {"B": 3}
+
+
+def test_continuous_scheduler_can_preempt_and_requeue():
+    scheduler = ContinuousBatchScheduler(
+        token_budget=4,
+        num_blocks=2,
+        block_size=4,
+        max_num_seqs=2,
+        preemption_policy="fcfs",
+    )
+    old = Request("old", [0] * 4, 2, arrival=1)
+    new = Request("new", [0] * 4, 2, arrival=2)
+    scheduler.add_request(old)
+    scheduler.add_request(new)
+    scheduler.step(1)
+    scheduler.step(2)
+    victim = scheduler.choose_victim()
+    assert victim is not None
+    scheduler.preempt(victim)
+    assert victim.preempted and victim.computed == 0
+    assert victim in scheduler.waiting

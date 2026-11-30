@@ -4,6 +4,10 @@ A visual, module-by-module handbook for LLM inference engineering, GPU systems, 
 
 Each chapter combines fundamentals, worked calculations, visual diagrams, and practical notebook experiments. The material builds from GPU workload shape and hardware architecture toward memory behavior, Transformer execution, KV-cache management, batching, scheduling, and the design choices behind high-throughput vLLM serving.
 
+![Continuous batching in Batash: requests enter, share a token budget, and release KV blocks as they finish](docs/assets/module-21/continuous-batch-timeline.svg)
+
+*The serving batch changes every iteration while request state and KV-cache capacity persist.*
+
 ## Repository layout
 
 ```text
@@ -29,6 +33,13 @@ The module number and topic slug are kept consistent across the chapter, asset d
 | 09 | The LLM inference lifecycle |
 | 10 | Transformer forward-pass shapes and FLOPs |
 | 11 | Prefill, decode, continuous batching, and scheduling |
+| 17 | vLLM serving concepts and paged KV cache |
+| 18 | vLLM V1 engine architecture |
+| 19 | PagedAttention and logical-to-physical KV blocks |
+| 20 | KV-cache reuse, eviction, and preemption |
+| 21 | Continuous batching and pending-token accounting |
+| 22 | Scheduler internals, allocation failure, and preemption |
+| 23 | Chunked prefill and automatic prefix caching |
 
 ## Using the material
 
@@ -44,9 +55,10 @@ Some experiments are specifically designed for an NVIDIA T4 and will skip or req
 
 ## Batash: the tiny vLLM learning engine
 
-The ideas from modules 18–20 are also packaged as a small CPU-only simulator
+The ideas from modules 18–23 are also packaged as a small CPU-only simulator
 under [`batash/`](batash/). Batash combines the schedule → execute → update
-loop, paged logical-to-physical KV blocks, prefix reuse, eviction, and
+loop, continuous batching, chunked/decode-first scheduling, paged
+logical-to-physical KV blocks, prefix reuse, eviction, and recompute
 preemption without requiring a model, GPU, or PyTorch.
 
 Run the demo from the repository root:

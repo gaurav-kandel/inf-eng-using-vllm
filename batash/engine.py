@@ -40,7 +40,8 @@ class BatashEngine:
 
     def __init__(self, token_budget: int = 6, num_blocks: int = 8,
                  block_size: int = 4, continuous_batching: bool = False,
-                 max_num_seqs: int = 3):
+                 max_num_seqs: int = 3, decode_first: bool = True,
+                 preemption_policy: str | None = None):
         if token_budget <= 0:
             raise ValueError("token_budget must be positive")
         self.token_budget = token_budget
@@ -56,14 +57,19 @@ class BatashEngine:
                 num_blocks=num_blocks,
                 block_size=block_size,
                 max_num_seqs=max_num_seqs,
+                decode_first=decode_first,
+                preemption_policy=preemption_policy,
             )
             if continuous_batching
             else None
         )
 
     def add_request(self, request_id: str, prompt_tokens: list[int], max_output: int,
-                    arrival: int = 0) -> Request:
-        request = Request(request_id, list(prompt_tokens), max_output, arrival=arrival)
+                    arrival: int = 0, priority: int = 0) -> Request:
+        request = Request(
+            request_id, list(prompt_tokens), max_output,
+            arrival=arrival, priority=priority,
+        )
         if request_id in self.requests:
             raise KeyError(f"request already exists: {request_id}")
         if self.continuous_scheduler is not None:
@@ -72,6 +78,7 @@ class BatashEngine:
             self.continuous_scheduler.add_request(request)
         else:
             # Basic mode admits immediately and creates the initial table.
+            request.computed = self.cache.matching_prefix_length(request.prompt_tokens)
             self.cache.acquire(request_id, request.prompt_tokens)
         self.requests[request_id] = request
         return request
