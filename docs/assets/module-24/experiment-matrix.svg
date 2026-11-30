@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="410" viewBox="0 0 900 410">
+<rect width="900" height="410" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4}.title{font-size:26px;font-weight:700}.label{font-size:16px}.small{font-size:13px}.muted{fill:#aebbc3}.row{fill:#344653;stroke:#6e9f9a;stroke-width:2}</style>
+<text x="42" y="48" class="title">Four experiments, four claims</text><text x="42" y="78" class="muted label">Change one workload property and collect a matching signal</text><text x="60" y="120" class="label">Experiment</text><text x="220" y="120" class="label">Workload</text><text x="470" y="120" class="label">Best evidence</text>
+<rect x="55" y="140" width="680" height="50" rx="6" class="row"/><text x="75" y="171" class="label">single request</text><text x="235" y="171" class="small">one short prompt</text><text x="485" y="171" class="small">response + usage + request log</text>
+<rect x="55" y="205" width="680" height="50" rx="6" class="row"/><text x="75" y="236" class="label">batching</text><text x="235" y="236" class="small">four overlapping clients</text><text x="485" y="236" class="small">multi-request iteration details</text>
+<rect x="55" y="270" width="680" height="50" rx="6" class="row"/><text x="75" y="301" class="label">chunking</text><text x="235" y="301" class="small">long prompt, small budget</text><text x="485" y="301" class="small">successive context iterations</text>
+<rect x="55" y="335" width="680" height="50" rx="6" class="row"/><text x="75" y="366" class="label">prefix cache</text><text x="235" y="366" class="small">same prefix, new suffix</text><text x="485" y="366" class="small">cache-hit or computed-work metric</text>
+</svg>
