@@ -222,18 +222,20 @@ const cards = chapters.map((chapter) => `<li class="module-card" data-module dat
   ${chapter.notebook ? `<a class="lab-link" href="${routes.get(`notebooks/${chapter.notebook}`)}" aria-label="Notebook for ${escapeHtml(chapter.title)}">Open notebook</a>` : ''}
 </li>`).join('');
 await write('index.html', layout(`${brand} with vLLM`, '', `<div class="home">
-  <section class="hero"><div>
+  <section class="hero"><div class="hero-copy">
+    <p class="eyebrow">A visual field guide for inference systems</p>
     <h1>Inference Engineering <span>with vLLM</span></h1>
     <p class="lead">Follow an LLM request from GPU fundamentals through the transformer forward pass, prefill, decode, and KV cache. Practice the concepts in companion notebooks.</p>
     <div class="hero-actions">${firstChapter ? `<a class="primary" href="${firstChapter.route}">Start reading</a>` : ''}<a class="secondary" href="#modules">Browse chapters</a></div>
+    <div class="hero-meta" aria-label="Handbook contents"><span><strong>${chapters.length}</strong> chapters</span><span><strong>${notebooks.size}</strong> labs</span><span><strong>CPU-safe</strong> defaults</span></div>
   </div><nav class="starting-points" aria-label="Starting points"><h2>Choose a starting point</h2>
     ${startingPoints.map(([chapter, label]) => `<a href="${chapter.route}"><span>Module ${chapter.number}</span><strong>${label}</strong></a>`).join('')}
   </nav></section>
-  <section id="modules" class="library"><div class="section-top"><h2>Chapters</h2>
+  <section id="modules" class="library"><div class="section-top"><div><p class="eyebrow eyebrow-dark">The learning path</p><h2>Chapters</h2></div>
     <label class="search" hidden><span class="visually-hidden">Search chapters</span><input type="search" placeholder="Search chapters" autocomplete="off" aria-keyshortcuts="/"><kbd aria-hidden="true">/</kbd></label></div>
     <p class="search-empty" hidden role="status">No chapters match your search.</p><ol class="module-grid">${cards}</ol>
   </section>
-  <section id="notebooks" class="library"><div class="section-top"><h2>Notebooks</h2></div>
+  <section id="notebooks" class="library"><div class="section-top"><div><p class="eyebrow eyebrow-dark">Run the ideas</p><h2>Notebooks</h2></div></div>
     <ul class="lab-list">${labs.map(({ title, route }) => `<li><a href="${route}">${escapeHtml(title)}</a></li>`).join('')}</ul>
   </section>
 </div>`));
