@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="390" viewBox="0 0 900 390">
+<rect width="900" height="390" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4}.title{font-size:26px;font-weight:700}.label{font-size:17px}.small{font-size:14px}.muted{fill:#aebbc3}.box{fill:#344653;stroke:#6e9f9a;stroke-width:2}.bad{fill:#c59d5f}.good{fill:#6e9f9a}</style>
+<text x="42" y="48" class="title">Allocation failure → preempt → retry</text><text x="42" y="78" class="muted label">Three full blocks; A needs another slot</text>
+<rect x="55" y="125" width="130" height="65" rx="8" class="box"/><text x="75" y="154" class="label">A requests block</text><text x="78" y="177" class="small">pool is full</text><path d="M185 157 H215" stroke="#c59d5f" stroke-width="3"/>
+<rect x="215" y="125" width="130" height="65" rx="8" class="bad"/><text x="240" y="154" class="label">allocation fails</text><text x="245" y="177" class="small">no safe block</text><path d="M345 157 H375" stroke="#c59d5f" stroke-width="3"/>
+<rect x="375" y="125" width="130" height="65" rx="8" class="box"/><text x="405" y="154" class="label">preempt C</text><text x="393" y="177" class="small">release C's block</text><path d="M505 157 H535" stroke="#c59d5f" stroke-width="3"/>
+<rect x="535" y="125" width="130" height="65" rx="8" class="good"/><text x="570" y="154" class="label">retry A</text><text x="555" y="177" class="small">allocation succeeds</text>
+<text x="55" y="260" class="label">C keeps</text><text x="55" y="285" class="small">token history and request identity</text><text x="55" y="325" class="label">C may lose</text><text x="55" y="350" class="small">resident K/V state and computed-token progress</text>
+</svg>
