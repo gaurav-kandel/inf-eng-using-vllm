@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="370" viewBox="0 0 900 370">
+<rect width="900" height="370" fill="#17212b"/><style>text{font-family:Arial,sans-serif;fill:#edf2f4}.title{font-size:26px;font-weight:700}.label{font-size:16px}.small{font-size:13px}.muted{fill:#aebbc3}.box{fill:#344653;stroke:#6e9f9a;stroke-width:2}</style>
+<text x="42" y="48" class="title">Trace ownership, not fixed line numbers</text><text x="42" y="78" class="muted label">Inspect the installed version because paths and implementations evolve</text>
+<rect x="60" y="125" width="170" height="75" rx="8" class="box"/><text x="100" y="155" class="label">engine core</text><text x="91" y="180" class="small">coordinates work</text>
+<rect x="270" y="125" width="170" height="75" rx="8" class="box"/><text x="313" y="155" class="label">scheduler</text><text x="300" y="180" class="small">requests + counts</text>
+<rect x="480" y="125" width="170" height="75" rx="8" class="box"/><text x="514" y="155" class="label">cache manager</text><text x="515" y="180" class="small">block ownership</text><path d="M230 162 H270 M440 162 H480" stroke="#c59d5f" stroke-width="3"/>
+<rect x="270" y="250" width="170" height="75" rx="8" class="box"/><text x="305" y="280" class="label">GPU worker</text><text x="305" y="305" class="small">model + memory</text>
+<rect x="480" y="250" width="170" height="75" rx="8" class="box"/><text x="515" y="280" class="label">model runner</text><text x="517" y="305" class="small">inputs → forward</text><path d="M355 200 V250 M440 287 H480" stroke="#c59d5f" stroke-width="3"/>
+</svg>
