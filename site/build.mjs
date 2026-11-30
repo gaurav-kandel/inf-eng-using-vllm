@@ -37,6 +37,7 @@ const repo = 'https://github.com/gaurav98095/inf-eng-using-vllm';
 const brand = 'Inference Engineering';
 const sourceText = (value) => Array.isArray(value) ? value.join('') : value ?? '';
 const prefix = (route) => '../'.repeat(route.split('/').filter(Boolean).length);
+const topicTitle = (title) => title.replace(/^Module\s+\d+\s*[—–:-]\s*/i, '');
 
 async function write(file, content) {
   await mkdir(new URL(`${dirname(file)}/`, dist), { recursive: true });
@@ -63,7 +64,15 @@ function renderMarkdown(source, file, route, ids = new Set()) {
   tokens.forEach((token, index) => {
     visit(token);
     if (token.type !== 'heading_open') return;
-    const title = tokens[index + 1].content;
+    const titleToken = tokens[index + 1];
+    const title = token.tag === 'h1' ? topicTitle(titleToken.content) : titleToken.content;
+    if (token.tag === 'h1') {
+      // Markdown chapters use "Module NN — Topic" as source headings. The
+      // website shows the topic as the title and keeps the module number in
+      // navigation and card metadata.
+      titleToken.content = title;
+      if (titleToken.children?.length === 1) titleToken.children[0].content = title;
+    }
     const slug = title.toLowerCase().replace(/[^\p{L}\p{N}\s_-]/gu, '').trim().replace(/\s+/g, '-') || 'section';
     let id = slug;
     for (let count = 1; ids.has(id); count++) id = `${slug}-${count}`;
@@ -146,7 +155,7 @@ for (const chapter of chapters) {
   Object.assign(chapter, {
     ...rendered,
     number: chapter.slug.split('-')[0],
-    title: (heading?.title ?? chapter.slug).replace(/^Module\s+\d+\s*[—–:-]\s*/i, ''),
+    title: topicTitle(heading?.title ?? chapter.slug),
     notebook: notebooks.has(`${chapter.slug}.ipynb`) ? `${chapter.slug}.ipynb` : null,
   });
   localLinks.push(...rendered.links);
