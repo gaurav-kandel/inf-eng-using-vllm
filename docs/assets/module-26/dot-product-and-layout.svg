@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="235" viewBox="0 0 960 352" role="img" aria-labelledby="title desc">
+  <title id="title">Matrix multiplication dot product</title>
+  <desc id="desc">A row from A and a column from B produce one element of C. The highlighted first row and first column give nineteen.</desc>
+  <rect width="960" height="352" rx="22" fill="#17232e"/>
+  <text x="40" y="47" fill="#edf2f1" font-family="Arial,sans-serif" font-size="25" font-weight="700">One output = one row × one column</text>
+  <text x="40" y="78" fill="#aebfc4" font-family="Arial,sans-serif" font-size="17">Row-major address: row × width + column</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle" font-size="20" font-weight="700" fill="#ecf1f0">
+    <text x="155" y="130">A</text><text x="456" y="130">B</text><text x="764" y="130">C</text>
+    <g fill="#426463"><rect x="61" y="151" width="90" height="64" rx="8"/><rect x="160" y="151" width="90" height="64" rx="8"/><rect x="359" y="151" width="90" height="64" rx="8"/><rect x="657" y="151" width="90" height="64" rx="8"/></g>
+    <g fill="#2b3f4b"><rect x="61" y="224" width="90" height="64" rx="8"/><rect x="160" y="224" width="90" height="64" rx="8"/><rect x="458" y="151" width="90" height="64" rx="8"/><rect x="458" y="224" width="90" height="64" rx="8"/><rect x="756" y="151" width="90" height="64" rx="8"/><rect x="657" y="224" width="90" height="64" rx="8"/><rect x="756" y="224" width="90" height="64" rx="8"/></g>
+    <rect x="359" y="224" width="90" height="64" rx="8" fill="#426463"/>
+    <g><text x="106" y="190">1</text><text x="205" y="190">2</text><text x="106" y="263">3</text><text x="205" y="263">4</text><text x="404" y="190">5</text><text x="503" y="190">6</text><text x="404" y="263">7</text><text x="503" y="263">8</text><text x="702" y="190">19</text><text x="801" y="190">22</text><text x="702" y="263">43</text><text x="801" y="263">50</text></g>
+    <text x="301" y="222" fill="#c6b394" font-size="30">×</text><text x="601" y="222" fill="#c6b394" font-size="30">=</text>
+  </g>
+  <text x="40" y="329" fill="#c6b394" font-family="Arial,sans-serif" font-size="17">Highlighted operands: C[0,0] = 1 × 5 + 2 × 7 = 19</text>
+</svg>
