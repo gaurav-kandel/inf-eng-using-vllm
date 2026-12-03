@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="223" viewBox="0 0 960 335" role="img" aria-labelledby="title desc">
+  <title id="title">CUDA grid indexing</title>
+  <desc id="desc">Three blocks each contain four threads. Their global indices run from zero to eleven. Block two thread one has global index nine.</desc>
+  <rect width="960" height="335" rx="22" fill="#17232e"/>
+  <text x="40" y="48" fill="#edf2f1" font-family="Arial,sans-serif" font-size="25" font-weight="700">One grid · three blocks · four threads per block</text>
+  <text x="40" y="76" fill="#aebfc4" font-family="Arial,sans-serif" font-size="16">global index = block index × 4 + thread index</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="39" y="103" width="274" height="165" rx="15" fill="#243541" stroke="#637e85"/>
+    <rect x="343" y="103" width="274" height="165" rx="15" fill="#243541" stroke="#637e85"/>
+    <rect x="647" y="103" width="274" height="165" rx="15" fill="#243541" stroke="#b59b75" stroke-width="2"/>
+    <g fill="#e9efee" font-size="19" font-weight="700"><text x="176" y="132">Block 0</text><text x="480" y="132">Block 1</text><text x="784" y="132">Block 2</text></g>
+    <g fill="#9cb1b7" font-size="13"><text x="176" y="155">thread index within block</text><text x="480" y="155">thread index within block</text><text x="784" y="155">thread index within block</text></g>
+    <g fill="#315260">
+      <rect x="56" y="173" width="54" height="64" rx="8"/><rect x="118" y="173" width="54" height="64" rx="8"/><rect x="180" y="173" width="54" height="64" rx="8"/><rect x="242" y="173" width="54" height="64" rx="8"/>
+      <rect x="360" y="173" width="54" height="64" rx="8"/><rect x="422" y="173" width="54" height="64" rx="8"/><rect x="484" y="173" width="54" height="64" rx="8"/><rect x="546" y="173" width="54" height="64" rx="8"/>
+      <rect x="664" y="173" width="54" height="64" rx="8"/><rect x="726" y="173" width="54" height="64" rx="8" fill="#8b7053"/><rect x="788" y="173" width="54" height="64" rx="8"/><rect x="850" y="173" width="54" height="64" rx="8"/>
+    </g>
+    <g fill="#edf2f1" font-size="14"><text x="83" y="193">T0</text><text x="145" y="193">T1</text><text x="207" y="193">T2</text><text x="269" y="193">T3</text><text x="387" y="193">T0</text><text x="449" y="193">T1</text><text x="511" y="193">T2</text><text x="573" y="193">T3</text><text x="691" y="193">T0</text><text x="753" y="193">T1</text><text x="815" y="193">T2</text><text x="877" y="193">T3</text></g>
+    <g fill="#d5e5e4" font-size="22" font-weight="700"><text x="83" y="222">0</text><text x="145" y="222">1</text><text x="207" y="222">2</text><text x="269" y="222">3</text><text x="387" y="222">4</text><text x="449" y="222">5</text><text x="511" y="222">6</text><text x="573" y="222">7</text><text x="691" y="222">8</text><text x="753" y="222">9</text><text x="815" y="222">10</text><text x="877" y="222">11</text></g>
+  </g>
+  <text x="40" y="309" fill="#c9b390" font-family="Arial,sans-serif" font-size="17">Highlighted thread: block 2, thread 1 → 2 × 4 + 1 = 9</text>
+</svg>

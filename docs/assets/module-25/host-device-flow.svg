@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="227" viewBox="0 0 960 340" role="img" aria-labelledby="title desc">
+  <title id="title">Host and device data flow</title>
+  <desc id="desc">Host A and B are copied to device A and B. A kernel writes device C. Device C is copied to host C for verification.</desc>
+  <defs><marker id="arrow" markerWidth="9" markerHeight="9" refX="8" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 Z" fill="#a6c2bd"/></marker></defs>
+  <rect width="960" height="340" rx="22" fill="#17232e"/>
+  <text x="40" y="47" fill="#edf2f1" font-family="Arial,sans-serif" font-size="25" font-weight="700">One vector-add request: host ↔ device</text>
+  <rect x="38" y="83" width="260" height="209" rx="16" fill="#273744" stroke="#6d8490"/>
+  <rect x="645" y="83" width="276" height="209" rx="16" fill="#273744" stroke="#6d8490"/>
+  <g font-family="Arial,sans-serif">
+    <text x="58" y="116" fill="#d8e3e2" font-size="20" font-weight="700">CPU RAM · host</text>
+    <text x="666" y="116" fill="#d8e3e2" font-size="20" font-weight="700">GPU VRAM · device</text>
+    <text x="58" y="160" fill="#a9cfcb" font-size="18">h_A, h_B · inputs</text>
+    <text x="58" y="264" fill="#d1b993" font-size="18">h_C · verified result</text>
+    <text x="666" y="160" fill="#a9cfcb" font-size="18">d_A, d_B · inputs</text>
+    <text x="666" y="264" fill="#d1b993" font-size="18">d_C · output</text>
+    <text x="368" y="157" fill="#dbe5e2" font-size="17">HostToDevice</text>
+    <text x="362" y="261" fill="#dbe5e2" font-size="17">DeviceToHost</text>
+  </g>
+  <path d="M300 172 H640" stroke="#a6c2bd" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <path d="M644 272 H304" stroke="#a6c2bd" stroke-width="3" fill="none" marker-end="url(#arrow)"/>
+  <rect x="674" y="181" width="221" height="45" rx="10" fill="#5c5267"/>
+  <text x="784" y="209" fill="#f3eef2" font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle">vector_add kernel</text>
+  <path d="M784 162 V178" stroke="#c8b6ca" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <path d="M784 228 V244" stroke="#c8b6ca" stroke-width="2" fill="none" marker-end="url(#arrow)"/>
+  <text x="40" y="322" fill="#9db3b8" font-family="Arial,sans-serif" font-size="15">Host submits launch; synchronization makes device completion observable.</text>
+</svg>

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="173" viewBox="0 0 960 260" role="img" aria-labelledby="title desc">
+  <title id="title">Boundary guard for ten elements</title>
+  <desc id="desc">Twelve threads are launched in three blocks of four. Indices zero through nine are valid; ten and eleven skip array access.</desc>
+  <rect width="960" height="260" rx="22" fill="#17232e"/>
+  <text x="40" y="47" fill="#edf2f1" font-family="Arial,sans-serif" font-size="25" font-weight="700">N = 10 · launch 12 threads</text>
+  <text x="40" y="75" fill="#aebfc4" font-family="Arial,sans-serif" font-size="16">if (i &lt; N) protects the last partially filled block</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <g fill="#263d49" stroke="#79a6a3" stroke-width="2"><rect x="42" y="108" width="64" height="65" rx="9"/><rect x="116" y="108" width="64" height="65" rx="9"/><rect x="190" y="108" width="64" height="65" rx="9"/><rect x="264" y="108" width="64" height="65" rx="9"/><rect x="338" y="108" width="64" height="65" rx="9"/><rect x="412" y="108" width="64" height="65" rx="9"/><rect x="486" y="108" width="64" height="65" rx="9"/><rect x="560" y="108" width="64" height="65" rx="9"/><rect x="634" y="108" width="64" height="65" rx="9"/><rect x="708" y="108" width="64" height="65" rx="9"/></g>
+    <g fill="#3b414b" stroke="#8d8795" stroke-width="2"><rect x="782" y="108" width="64" height="65" rx="9"/><rect x="856" y="108" width="64" height="65" rx="9"/></g>
+    <g fill="#ecf1f0" font-size="23" font-weight="700"><text x="74" y="149">0</text><text x="148" y="149">1</text><text x="222" y="149">2</text><text x="296" y="149">3</text><text x="370" y="149">4</text><text x="444" y="149">5</text><text x="518" y="149">6</text><text x="592" y="149">7</text><text x="666" y="149">8</text><text x="740" y="149">9</text><text x="814" y="149">10</text><text x="888" y="149">11</text></g>
+  </g>
+  <text x="42" y="214" fill="#9bc6bd" font-family="Arial,sans-serif" font-size="17">0–9: read A and B; write C</text>
+  <text x="725" y="214" fill="#c4b7c6" font-family="Arial,sans-serif" font-size="17">10–11: skip</text>
+</svg>
