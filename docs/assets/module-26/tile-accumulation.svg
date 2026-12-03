@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="253" viewBox="0 0 960 380" role="img" aria-labelledby="title desc">
+  <title id="title">Two input tile pairs accumulate into one output tile</title>
+  <desc id="desc">The top-left C tile receives A zero zero times B zero zero, then A zero one times B one zero.</desc>
+  <rect width="960" height="380" rx="22" fill="#17232e"/>
+  <text x="40" y="47" fill="#edf2f1" font-family="Arial,sans-serif" font-size="25" font-weight="700">One C tile, two inner-dimension steps</text>
+  <text x="40" y="77" fill="#afc0c4" font-family="Arial,sans-serif" font-size="17">A block keeps the partial C tile while input tiles change</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle" font-size="21" font-weight="700">
+    <rect x="52" y="113" width="182" height="86" rx="14" fill="#31565b"/><rect x="325" y="113" width="182" height="86" rx="14" fill="#4b4a61"/><rect x="663" y="113" width="233" height="86" rx="14" fill="#5e5142"/>
+    <rect x="52" y="232" width="182" height="86" rx="14" fill="#31565b"/><rect x="325" y="232" width="182" height="86" rx="14" fill="#4b4a61"/><rect x="663" y="232" width="233" height="86" rx="14" fill="#5e5142"/>
+    <g fill="#f0f3f1"><text x="143" y="151">A₀₀</text><text x="416" y="151">B₀₀</text><text x="780" y="151">first contribution</text><text x="143" y="270">A₀₁</text><text x="416" y="270">B₁₀</text><text x="780" y="270">second contribution</text></g>
+    <g fill="#b9c9c9" font-size="15" font-weight="400"><text x="143" y="178">rows 0–1 · K 0–1</text><text x="416" y="178">K 0–1 · cols 0–1</text><text x="780" y="178">A₀₀ B₀₀</text><text x="143" y="297">rows 0–1 · K 2–3</text><text x="416" y="297">K 2–3 · cols 0–1</text><text x="780" y="297">A₀₁ B₁₀</text></g>
+    <g fill="#c5b494" font-size="29"><text x="277" y="168">×</text><text x="277" y="287">×</text><text x="584" y="168">→</text><text x="584" y="287">→</text></g>
+  </g>
+  <text x="52" y="355" fill="#d2bc99" font-family="Arial,sans-serif" font-size="18">C₀₀ = first contribution + second contribution</text>
+</svg>

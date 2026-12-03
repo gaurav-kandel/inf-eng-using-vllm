@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="215" viewBox="0 0 960 322" role="img" aria-labelledby="title desc">
+  <title id="title">Tiled kernel synchronization sequence</title>
+  <desc id="desc">All block threads load shared tiles, cross a barrier, compute from them, cross another barrier, then overwrite the tiles for the next step.</desc>
+  <rect width="960" height="322" rx="22" fill="#17232e"/>
+  <text x="40" y="47" fill="#edf2f1" font-family="Arial,sans-serif" font-size="25" font-weight="700">Why two barriers per tile?</text>
+  <text x="40" y="76" fill="#afc0c4" font-family="Arial,sans-serif" font-size="17">All threads in the block must reach both barriers</text>
+  <g font-family="Arial,sans-serif" text-anchor="middle">
+    <rect x="37" y="121" width="192" height="104" rx="14" fill="#31565b"/>
+    <rect x="266" y="121" width="192" height="104" rx="14" fill="#5c5168"/>
+    <rect x="495" y="121" width="192" height="104" rx="14" fill="#36565a"/>
+    <rect x="724" y="121" width="192" height="104" rx="14" fill="#5c5168"/>
+    <g fill="#f0f3f1" font-size="21" font-weight="700"><text x="133" y="163">Load A and B</text><text x="362" y="163">Barrier 1</text><text x="591" y="163">Compute</text><text x="820" y="163">Barrier 2</text></g>
+    <g fill="#bdcccb" font-size="15"><text x="133" y="195">shared memory</text><text x="362" y="195">tiles ready</text><text x="591" y="195">reuse tiles</text><text x="820" y="195">safe to overwrite</text></g>
+    <g fill="#d0b996" font-size="27"><text x="247" y="185">→</text><text x="476" y="185">→</text><text x="705" y="185">→</text></g>
+  </g>
+  <text x="40" y="280" fill="#aebfc4" font-family="Arial,sans-serif" font-size="17">Next K tile: repeat load → barrier → compute → barrier</text>
+</svg>
